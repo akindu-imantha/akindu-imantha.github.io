@@ -9,6 +9,7 @@ import { startTimeOnPageTracking, trackPageView } from './utils/analytics';
 import { shouldUseLitePerformanceMode } from './utils/performance';
 import { fetchStoredMoments } from './utils/moments';
 import PortfolioIntro from './components/PortfolioIntro';
+import SiteFooter from './components/SiteFooter';
 
 const AnalyticsPage = lazy(() => import('./components/AnalyticsPage'));
 const GradeAdminPage = lazy(() => import('./components/GradeAdminPage'));
@@ -177,7 +178,7 @@ function App() {
   const guidePrompt = guidePromptCopy[language] ?? guidePromptCopy.en;
 
   return (
-    <div className={`page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`}>
+    <div id="top" className={`page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`}>
       <AnimatePresence>
         {showIntro ? (
           <PortfolioIntro
@@ -215,6 +216,7 @@ function App() {
             activeTab={activeTab}
             onTabChange={handleTabChange}
           />
+          <SiteFooter language={language} />
           <ScrollHint label={content.ui.scrollHint} />
           <AnimatePresence>
             {showGuidePrompt && !isGuideOpen ? (
