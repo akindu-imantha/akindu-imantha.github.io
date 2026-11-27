@@ -3893,6 +3893,31 @@ button.portfolio-image-tile {
   font-size: 0.78rem;
 }
 
+.certificate-name-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.certificate-name-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--surface-strong);
+  color: var(--heading-color);
+  font: inherit;
+}
+
+.certificate-name-input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.certificate-name-input::placeholder { color: var(--text-muted); opacity: 0.75; }
+
 .certificate-course-number {
   display: grid;
   flex: 0 0 2rem;

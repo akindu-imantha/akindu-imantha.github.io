@@ -56,6 +56,7 @@ export default function GradeAdminPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [certificates, setCertificates] = useState([]);
   const [certificateDrafts, setCertificateDrafts] = useState({});
+  const [newCertificateName, setNewCertificateName] = useState('');
   const [certificateMessage, setCertificateMessage] = useState('');
   const [certificateStatus, setCertificateStatus] = useState('idle');
 
@@ -147,9 +148,9 @@ export default function GradeAdminPage() {
     unlockEditor(nextToken);
   };
 
-  const selectCertificateFile = (courseName, event) => {
+  const selectCertificateFile = (courseName, event, draftKey = courseName) => {
     const file = event.target.files?.[0];
-    setCertificateDrafts((current) => ({ ...current, [courseName]: { file: null, preview: '', isPdf: false } }));
+    setCertificateDrafts((current) => ({ ...current, [draftKey]: { file: null, preview: '', isPdf: false } }));
     if (!file) return;
     if (!['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
       setCertificateMessage(`Choose a PDF, JPG, PNG, or WebP file for ${courseName}.`);
@@ -166,7 +167,7 @@ export default function GradeAdminPage() {
     const reader = new FileReader();
     reader.onload = () => {
       const dataUrl = String(reader.result ?? '');
-      setCertificateDrafts((current) => ({ ...current, [courseName]: { file, preview: dataUrl, isPdf: file.type === 'application/pdf' } }));
+      setCertificateDrafts((current) => ({ ...current, [draftKey]: { file, preview: dataUrl, isPdf: file.type === 'application/pdf' } }));
       setCertificateMessage(`Preview ready for ${courseName}. Upload it when ready.`);
       setCertificateStatus('ready');
     };
@@ -177,24 +178,46 @@ export default function GradeAdminPage() {
     reader.readAsDataURL(file);
   };
 
-  const uploadCertificate = async (courseName, event) => {
+  const uploadCertificate = async (courseName, event, draftKey = courseName) => {
     event.preventDefault();
-    const draft = certificateDrafts[courseName];
+    const draft = certificateDrafts[draftKey];
     if (!isUnlocked || !draft?.file) return;
     setCertificateStatus('saving');
     setCertificateMessage(`Uploading ${courseName} certificate…`);
     try {
       const result = await uploadStoredCertificate(token, courseName, draft.file);
       setCertificates(result.certificates ?? []);
-      setCertificateDrafts((current) => ({ ...current, [courseName]: { file: null, preview: '', isPdf: false } }));
+      setCertificateDrafts((current) => ({ ...current, [draftKey]: { file: null, preview: '', isPdf: false } }));
       setCertificateMessage(`${courseName} certificate uploaded and added to the public Education section.`);
       setCertificateStatus('ready');
-      const fileInput = document.getElementById(`certificate-file-${certifications.findIndex((course) => course.name === courseName)}`);
+      const fileId = draftKey === '__new_certificate__'
+        ? 'certificate-file-new'
+        : `certificate-file-${certifications.findIndex((course) => course.name === courseName)}`;
+      const fileInput = document.getElementById(fileId);
       if (fileInput) fileInput.value = '';
+      if (draftKey === '__new_certificate__') setNewCertificateName('');
     } catch (error) {
       setCertificateMessage(error.message);
       setCertificateStatus('error');
     }
+  };
+
+  const submitAdditionalCertificate = (event) => {
+    const name = newCertificateName.trim();
+    if (!name) {
+      event.preventDefault();
+      setCertificateMessage('Enter the certificate or course name first.');
+      setCertificateStatus('error');
+      return;
+    }
+    if ([...certifications.map((course) => course.name), ...certificates.map((certificate) => certificate.name)]
+      .some((existingName) => existingName.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+      event.preventDefault();
+      setCertificateMessage('A certificate with that name already exists.');
+      setCertificateStatus('error');
+      return;
+    }
+    uploadCertificate(name, event, '__new_certificate__');
   };
 
   const removeCertificate = async (id) => {
@@ -527,6 +550,46 @@ export default function GradeAdminPage() {
               </form>
             );
           })}
+          <form className="certificate-course-upload certificate-add-form" onSubmit={submitAdditionalCertificate}>
+            <div className="certificate-course-heading">
+              <span className="certificate-course-number"><Plus size={16} aria-hidden="true" /></span>
+              <div><h3>Add a certificate</h3><p>Add a course or achievement that is not listed above.</p></div>
+            </div>
+            <label className="certificate-name-label" htmlFor="new-certificate-name">Certificate or course name</label>
+            <input
+              id="new-certificate-name"
+              className="certificate-name-input"
+              type="text"
+              maxLength={100}
+              value={newCertificateName}
+              onChange={(event) => setNewCertificateName(event.target.value)}
+              placeholder="e.g. AWS Cloud Practitioner"
+              required
+              disabled={!isUnlocked || certificateStatus === 'saving'}
+            />
+            <input
+              id="certificate-file-new"
+              type="file"
+              accept="application/pdf,image/jpeg,image/png,image/webp"
+              onChange={(event) => selectCertificateFile(newCertificateName.trim() || 'New certificate', event, '__new_certificate__')}
+              disabled={!isUnlocked || certificateStatus === 'saving'}
+            />
+            <label className="certificate-file-label" htmlFor="certificate-file-new">
+              <Upload size={17} /> {certificateDrafts.__new_certificate__?.file ? 'Choose another file' : 'Choose certificate file'}
+            </label>
+            {certificateDrafts.__new_certificate__?.preview ? (
+              <div className="certificate-upload-preview">
+                {certificateDrafts.__new_certificate__.isPdf
+                  ? <iframe src={certificateDrafts.__new_certificate__.preview} title={`${newCertificateName || 'New'} certificate preview`} />
+                  : <img src={certificateDrafts.__new_certificate__.preview} alt={`${newCertificateName || 'New'} certificate preview`} />}
+              </div>
+            ) : (
+              <div className="certificate-placeholder"><FileText size={28} /><span>Certificate preview will appear here</span></div>
+            )}
+            <button type="submit" className="primary-button" disabled={!isUnlocked || !newCertificateName.trim() || !certificateDrafts.__new_certificate__?.file || certificateStatus === 'saving'}>
+              <Plus size={16} /><span>Add certificate</span>
+            </button>
+          </form>
         </div>
         {certificateMessage ? <p className={`analytics-state${certificateStatus === 'error' ? ' analytics-state--error' : ''}`} role="status">{certificateMessage}</p> : null}
         <div className="certificate-admin-list">
