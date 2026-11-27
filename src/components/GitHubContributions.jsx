@@ -217,7 +217,12 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
               {ui.githubLiteMode ?? 'Calendar loaded in performance mode.'}
             </p>
           ) : null}
-          <div className="github-calendar-shell" aria-label={`${calendar.totalContributions} GitHub contributions in ${calendar.year}`}>
+          <div
+            className="github-calendar-shell"
+            role="region"
+            tabIndex={0}
+            aria-label={`${calendar.totalContributions} GitHub contributions in ${calendar.year}`}
+          >
             <div className="github-months" style={{ gridTemplateColumns: `repeat(${calendar.weeks.length}, 12px)` }}>
               {monthMarkers.map((marker) => (
                 <span key={`${marker.label}-${marker.column}`} style={{ gridColumn: marker.column }}>
