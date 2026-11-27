@@ -12,6 +12,7 @@ export default function ConsoleSidebar({
   const listRef = useRef(null);
   const [showScrollHint, setShowScrollHint] = useState(false);
   const [showMobileTabbar, setShowMobileTabbar] = useState(false);
+  const [mobileTabbarLift, setMobileTabbarLift] = useState(0);
   const activeTabData = tabs.find((tab) => tab.id === activeTab);
   const scrollConsoleIntoView = () => {
     const consoleElement = document.getElementById('console');
@@ -60,26 +61,33 @@ export default function ConsoleSidebar({
 
   useEffect(() => {
     const consoleElement = document.getElementById('console');
+    const footerElement = document.querySelector('.site-footer');
+    if (!consoleElement || !footerElement) return undefined;
 
-    if (!consoleElement || !('IntersectionObserver' in window)) {
-      setShowMobileTabbar(true);
-      return undefined;
-    }
+    let hasReachedConsole = false;
+    let frame = 0;
+    const updatePosition = () => {
+      frame = 0;
+      const consoleRect = consoleElement.getBoundingClientRect();
+      const footerRect = footerElement.getBoundingClientRect();
+      if (consoleRect.top < window.innerHeight * 0.75) hasReachedConsole = true;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShowMobileTabbar(entry.isIntersecting);
-      },
-      {
-        root: null,
-        rootMargin: '0px 0px -35% 0px',
-        threshold: 0,
-      },
-    );
+      const footerLift = Math.max(0, window.innerHeight - footerRect.top);
+      setShowMobileTabbar(hasReachedConsole && footerRect.top > -100);
+      setMobileTabbarLift((current) => Math.abs(current - footerLift) > 1 ? footerLift : current);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updatePosition);
+    };
 
-    observer.observe(consoleElement);
-
-    return () => observer.disconnect();
+    updatePosition();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -140,6 +148,7 @@ export default function ConsoleSidebar({
         className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
         aria-label={ui.mobileNavigationLabel ?? 'Portfolio sections'}
         aria-hidden={!showMobileTabbar}
+        style={{ '--mobile-tabbar-lift': `${mobileTabbarLift}px` }}
       >
         <div className="mobile-tabbar-list">
           {tabs.map((tab) => {
