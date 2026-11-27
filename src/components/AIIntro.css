@@ -1,7 +1,5 @@
 .ai-intro {
-  --ai-cyan: #58ecff;
-  --ai-purple: #a35cff;
-  --ai-intro-duration: 3200ms;
+  --ai-intro-duration: 5200ms;
   position: fixed;
   z-index: 1000;
   inset: 0;
@@ -17,59 +15,53 @@
   font-family: 'Space Grotesk', sans-serif;
 }
 
-.ai-intro::before {
+.ai-intro-backdrop {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 48%, rgba(103, 67, 196, 0.16), transparent 42%), #030812;
-  content: '';
+  background: radial-gradient(ellipse at 72% 45%, rgba(43, 103, 224, .14), transparent 34%), radial-gradient(ellipse at 45% 52%, rgba(118, 48, 200, .16), transparent 40%), linear-gradient(125deg, #050b17, #030711 54%, #090719);
+  pointer-events: none;
 }
 
-.ai-intro-glow {
-  position: absolute;
-  z-index: -1;
-  width: min(58vw, 26rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(114, 82, 255, 0.2), rgba(50, 167, 255, 0.08) 42%, transparent 70%);
-  filter: blur(18px);
-  animation: ai-intro-glow var(--ai-intro-duration) ease-in-out both;
-}
+.ai-intro-artwork { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ai-intro-energy { opacity: 0; animation: energy-stage var(--ai-intro-duration) linear both; }
+.ai-energy-glow, .ai-energy-line { fill: none; stroke-linecap: round; stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+.ai-energy-glow { stroke: #8b61ff; stroke-width: 19; opacity: .22; animation: trail-draw 1.55s .18s cubic-bezier(.22,1,.36,1) forwards; }
+.ai-energy-line { stroke: url(#intro-energy); stroke-width: 2.4; }
+.ai-energy-one { animation: trail-draw 1.5s .14s cubic-bezier(.22,1,.36,1) forwards; }
+.ai-energy-two { stroke-width: 1.2; opacity: .76; animation: trail-draw 1.65s .28s cubic-bezier(.22,1,.36,1) forwards; }
+.ai-energy-three { stroke-width: 1; opacity: .58; animation: trail-draw 1.8s .38s cubic-bezier(.22,1,.36,1) forwards; }
 
-.ai-intro-sequence {
-  display: grid;
-  justify-items: center;
-  gap: clamp(0.6rem, 3vw, 1.2rem);
-  width: min(100%, 36rem);
-  padding: 1.5rem;
-  text-align: center;
-}
-
-.ai-intro-logo {
-  color: transparent;
-  background: linear-gradient(115deg, #f16aff 10%, #a35cff 48%, #58ecff 92%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  font: italic 900 clamp(5rem, 23vw, 10rem)/0.95 'Outfit', sans-serif;
-  letter-spacing: -0.1em;
-  padding-right: 0.1em;
-  text-shadow: 0 0 38px rgba(147, 89, 255, 0.24);
-  animation: ai-intro-logo var(--ai-intro-duration) cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
+.ai-intro-particle { fill: #58ecff; opacity: 0; filter: drop-shadow(0 0 5px #58ecff); transform-box: fill-box; transform-origin: center; animation: particle-appear .35s calc(.22s + var(--particle-delay)) ease-out forwards, particle-drift 1.8s var(--particle-delay) ease-in-out infinite alternate; }
+.ai-intro-particle.is-purple { fill: #cc75ff; filter: drop-shadow(0 0 5px #bd64ff); }
+.ai-intro-circuits { opacity: 0; animation: circuit-stage var(--ai-intro-duration) linear both; }
+.ai-circuit-line { fill: none; stroke: #675cff; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; opacity: .76; animation: circuit-draw 1.2s calc(2.45s + var(--circuit-delay)) cubic-bezier(.22,1,.36,1) forwards; }
+.ai-circuit-node { fill: #58ecff; opacity: 0; filter: drop-shadow(0 0 6px #58ecff); animation: node-light .5s 3.1s ease-out forwards; }
+.ai-logo-aura { opacity: 0; transform-box: fill-box; transform-origin: center; animation: aura-bloom 1.35s 1.55s ease-out both; }
+.ai-intro-logo { opacity: 0; transform-box: fill-box; transform-origin: center; animation: logo-stage var(--ai-intro-duration) linear both; }
+.ai-logo-path { stroke-dasharray: 100; stroke-dashoffset: 100; stroke-width: 13; filter: drop-shadow(0 0 8px rgba(157,98,255,.85)); animation: logo-draw 1.05s 1.55s cubic-bezier(.22,1,.36,1) forwards; }
+.ai-logo-i { stroke: #58ecff; stroke-width: 14; animation-delay: 1.72s; }
+.ai-logo-i-cap { stroke: #58ecff; stroke-width: 13; animation-delay: 1.84s; }
 
 .ai-intro-name {
-  max-width: 100%;
+  position: relative;
+  z-index: 3;
+  max-width: min(92vw, 900px);
+  padding: .2em .08em;
   color: #f7f8ff;
-  font: 700 clamp(1.45rem, 7vw, 3.1rem)/1.15 'Outfit', sans-serif;
-  letter-spacing: -0.045em;
+  font: 800 clamp(2rem, 8vw, 5.25rem)/1.05 'Outfit', sans-serif;
+  letter-spacing: -.055em;
+  text-align: center;
   text-wrap: balance;
+  text-shadow: 0 0 34px rgba(102,128,255,.38), 0 0 70px rgba(160,83,255,.24);
   opacity: 0;
-  transform: translateY(12px);
-  animation: ai-intro-name var(--ai-intro-duration) ease-out both;
+  transform: translateY(18px) scale(.98);
+  animation: name-reveal var(--ai-intro-duration) cubic-bezier(.22,1,.36,1) both;
 }
 
 .ai-intro-skip {
   position: absolute;
+  z-index: 10;
   top: max(1rem, env(safe-area-inset-top));
   right: max(1rem, env(safe-area-inset-right));
   display: inline-flex;
@@ -77,39 +69,41 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid rgba(157, 177, 255, 0.22);
+  padding: .6rem .9rem;
+  border: 1px solid rgba(157,177,255,.24);
   border-radius: 999px;
-  background: rgba(8, 16, 34, 0.74);
+  background: rgba(8,16,34,.82);
   color: #dce5ff;
-  font: 600 0.78rem/1 'Space Grotesk', sans-serif;
+  font: 600 .76rem/1 'Space Grotesk', sans-serif;
   cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
+.ai-intro-skip:hover { border-color: rgba(94,231,255,.64); background: #101d3b; }
+.ai-intro-skip:focus-visible { outline: 2px solid #58ecff; outline-offset: 3px; }
+.ai-intro--lite .ai-intro-particle:nth-of-type(odd) { display: none; }
+.ai-intro--lite .ai-circuit-node { filter: none; }
 
-.ai-intro-skip:hover { border-color: rgba(88, 236, 255, 0.6); background: #101d3b; }
-.ai-intro-skip:focus-visible { outline: 2px solid var(--ai-cyan); outline-offset: 3px; }
+@keyframes energy-stage { 0%,4% { opacity: 0; } 8%,56% { opacity: 1; } 70%,100% { opacity: 0; } }
+@keyframes trail-draw { to { stroke-dashoffset: 0; } }
+@keyframes particle-appear { to { opacity: .9; } }
+@keyframes particle-drift { to { transform: translate3d(var(--particle-drift), -24px, 0); } }
+@keyframes circuit-stage { 0%,43% { opacity: 0; } 49%,78% { opacity: 1; } 92%,100% { opacity: .14; } }
+@keyframes circuit-draw { to { stroke-dashoffset: 0; } }
+@keyframes node-light { to { opacity: .95; } }
+@keyframes aura-bloom { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: .9; transform: scale(1); } 100% { opacity: .2; transform: scale(1.18); } }
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+@keyframes logo-stage { 0%,25% { opacity: 0; transform: scale(.8); } 32%,65% { opacity: 1; transform: scale(1); } 74%,100% { opacity: 0; transform: scale(1.13); } }
+@keyframes name-reveal { 0%,62% { opacity: 0; transform: translateY(18px) scale(.98); } 75%,100% { opacity: 1; transform: translateY(0) scale(1); } }
 
-@keyframes ai-intro-logo {
-  0% { opacity: 0; transform: scale(0.72); filter: blur(12px); }
-  18%, 48% { opacity: 1; transform: scale(1); filter: blur(0); }
-  67%, 100% { opacity: 0; transform: scale(1.08); filter: blur(3px); }
-}
-
-@keyframes ai-intro-name {
-  0%, 48% { opacity: 0; transform: translateY(12px); }
-  64%, 100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes ai-intro-glow {
-  0%, 10% { opacity: 0.35; transform: scale(0.72); }
-  55% { opacity: 1; transform: scale(1.08); }
-  100% { opacity: 0.45; transform: scale(1.22); }
+@media (max-width: 700px) {
+  .ai-intro-particle:nth-of-type(2n) { opacity: .6; }
+  .ai-energy-glow { stroke-width: 12; }
+  .ai-circuit-line { stroke-width: 2; }
+  .ai-intro-name { font-size: clamp(2rem, 9vw, 3.7rem); }
+  .ai-intro-skip { top: max(.7rem, env(safe-area-inset-top)); right: max(.7rem, env(safe-area-inset-right)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ai-intro-logo,
-  .ai-intro-name,
-  .ai-intro-glow { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+  .ai-intro-energy, .ai-intro-circuits, .ai-intro-logo, .ai-intro-name { animation-duration: .01ms !important; animation-delay: 0ms !important; }
   .ai-intro-skip { transition: none; }
 }
