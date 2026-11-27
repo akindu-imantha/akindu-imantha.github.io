@@ -1,5 +1,5 @@
 .ai-intro {
-  --ai-intro-duration: 5200ms;
+  --ai-intro-duration: 4200ms;
   position: fixed;
   z-index: 1000;
   inset: 0;
@@ -32,14 +32,14 @@
 .ai-energy-two { stroke-width: 1.2; opacity: .76; animation: trail-draw 1.65s .28s cubic-bezier(.22,1,.36,1) forwards; }
 .ai-energy-three { stroke-width: 1; opacity: .58; animation: trail-draw 1.8s .38s cubic-bezier(.22,1,.36,1) forwards; }
 
-.ai-intro-particle { fill: #58ecff; opacity: 0; filter: drop-shadow(0 0 5px #58ecff); transform-box: fill-box; transform-origin: center; animation: particle-appear .35s calc(.22s + var(--particle-delay)) ease-out forwards, particle-drift 1.8s var(--particle-delay) ease-in-out infinite alternate; }
-.ai-intro-particle.is-purple { fill: #cc75ff; filter: drop-shadow(0 0 5px #bd64ff); }
+.ai-intro-particle { fill: #79efff; opacity: 0; transform-box: fill-box; transform-origin: center; animation: particle-appear .35s calc(.22s + var(--particle-delay)) ease-out forwards, particle-drift 1.8s var(--particle-delay) ease-in-out infinite alternate; }
+.ai-intro-particle.is-purple { fill: #d394ff; }
 .ai-intro-circuits { opacity: 0; animation: circuit-stage var(--ai-intro-duration) linear both; }
 .ai-circuit-line { fill: none; stroke: #675cff; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; opacity: .76; animation: circuit-draw 1.2s calc(2.45s + var(--circuit-delay)) cubic-bezier(.22,1,.36,1) forwards; }
-.ai-circuit-node { fill: #58ecff; opacity: 0; filter: drop-shadow(0 0 6px #58ecff); animation: node-light .5s 3.1s ease-out forwards; }
+.ai-circuit-node { fill: #7bf0ff; opacity: 0; animation: node-light .5s 3.1s ease-out forwards; }
 .ai-logo-aura { opacity: 0; transform-box: fill-box; transform-origin: center; animation: aura-bloom 1.35s 1.55s ease-out both; }
 .ai-intro-logo { opacity: 0; transform-box: fill-box; transform-origin: center; animation: logo-stage var(--ai-intro-duration) linear both; }
-.ai-logo-path { stroke-dasharray: 100; stroke-dashoffset: 100; stroke-width: 13; filter: drop-shadow(0 0 8px rgba(157,98,255,.85)); animation: logo-draw 1.05s 1.55s cubic-bezier(.22,1,.36,1) forwards; }
+.ai-logo-path { stroke-dasharray: 100; stroke-dashoffset: 100; stroke-width: 13; animation: logo-draw 1.05s 1.55s cubic-bezier(.22,1,.36,1) forwards; }
 .ai-logo-i { stroke: #58ecff; stroke-width: 14; animation-delay: 1.72s; }
 .ai-logo-i-cap { stroke: #58ecff; stroke-width: 13; animation-delay: 1.84s; }
 
@@ -93,7 +93,7 @@
 @keyframes aura-bloom { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: .9; transform: scale(1); } 100% { opacity: .2; transform: scale(1.18); } }
 @keyframes logo-draw { to { stroke-dashoffset: 0; } }
 @keyframes logo-stage { 0%,25% { opacity: 0; transform: scale(.8); } 32%,65% { opacity: 1; transform: scale(1); } 74%,100% { opacity: 0; transform: scale(1.13); } }
-@keyframes name-reveal { 0%,62% { opacity: 0; transform: translateY(18px) scale(.98); } 75%,100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes name-reveal { 0%,71% { opacity: 0; transform: translateY(18px) scale(.98); } 84%,100% { opacity: 1; transform: translateY(0) scale(1); } }
 
 @media (max-width: 700px) {
   .ai-intro-particle:nth-of-type(2n) { opacity: .6; }

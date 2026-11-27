@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import './AIIntro.css';
 
-export const INTRO_DURATION = 5200;
+export const INTRO_DURATION = 4200;
 
 const particles = Array.from({ length: 32 }, (_, i) => ({
   x: (i * 37 + 9) % 100,
@@ -22,7 +22,9 @@ const circuits = [
   'M850 356V270H906V190H958', 'M870 510V610H930V740H980',
 ];
 
-function IntroArtwork() {
+function IntroArtwork({ litePerformanceMode }) {
+  const visibleParticles = particles.slice(0, litePerformanceMode ? 14 : particles.length);
+  const visibleCircuits = circuits.slice(0, litePerformanceMode ? 10 : circuits.length);
   return (
     <svg className="ai-intro-artwork" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -39,11 +41,11 @@ function IntroArtwork() {
         <path className="ai-energy-line ai-energy-one" d="M-40 448C140 340 205 542 390 438S638 385 740 448 932 526 1070 411 1284 343 1480 443" />
         <path className="ai-energy-line ai-energy-two" d="M-30 490C150 400 226 535 405 462S622 407 750 472 958 512 1094 433 1292 390 1470 462" />
         <path className="ai-energy-line ai-energy-three" d="M-20 412C168 492 230 365 400 425S624 516 760 421 945 369 1092 426 1292 496 1460 408" />
-        {particles.map((p, i) => <circle key={i} className={`ai-intro-particle${i % 4 === 0 ? ' is-purple' : ''}`} cx={`${p.x}%`} cy={`${p.y}%`} r={i % 3 === 0 ? 2.4 : 1.6} style={{ '--particle-delay': p.delay, '--particle-drift': p.drift }} />)}
+        {visibleParticles.map((p, i) => <circle key={i} className={`ai-intro-particle${i % 4 === 0 ? ' is-purple' : ''}`} cx={`${p.x}%`} cy={`${p.y}%`} r={i % 3 === 0 ? 2.4 : 1.6} style={{ '--particle-delay': p.delay, '--particle-drift': p.drift }} />)}
       </g>
       <g className="ai-intro-circuits">
-        {circuits.map((d, i) => <path key={d} className="ai-circuit-line" style={{ '--circuit-delay': `${(i % 6) * 0.07}s` }} d={d} />)}
-        {[[322,294],[300,574],[470,220],[408,694],[250,366],[216,536],[1118,294],[1140,574],[970,220],[1032,694],[1190,366],[1224,536]].map(([cx,cy], i) => <circle key={i} className="ai-circuit-node" cx={cx} cy={cy} r="3" />)}
+        {visibleCircuits.map((d, i) => <path key={d} className="ai-circuit-line" style={{ '--circuit-delay': `${(i % 6) * 0.07}s` }} d={d} />)}
+        {[[322,294],[300,574],[470,220],[408,694],[250,366],[216,536],[1118,294],[1140,574],[970,220],[1032,694],[1190,366],[1224,536]].slice(0, litePerformanceMode ? 8 : 12).map(([cx,cy], i) => <circle key={i} className="ai-circuit-node" cx={cx} cy={cy} r="3" />)}
       </g>
       <circle className="ai-logo-aura" cx="720" cy="450" r="285" fill="url(#intro-aura)" />
       <g className="ai-intro-logo" fill="none" stroke="url(#intro-logo)" strokeLinecap="round" strokeLinejoin="round">
@@ -77,7 +79,7 @@ export default function AIIntro({ onComplete, litePerformanceMode = false, langu
       transition={{ duration: 0.36, ease: 'easeInOut' }}
     >
       <div className="ai-intro-backdrop" aria-hidden="true" />
-      <IntroArtwork />
+      <IntroArtwork litePerformanceMode={litePerformanceMode} />
       <div className="ai-intro-name" aria-hidden="true">{displayName}</div>
       <button className="ai-intro-skip" type="button" onClick={onComplete}>{isSinhala ? 'මඟ හරින්න' : 'Skip intro'}</button>
     </motion.section>
