@@ -59,7 +59,7 @@ html[lang='si'] {
 }
 
 .site-footer-inner {
-  width: min(100%, 1600px);
+  width: min(100%, 1440px);
   margin: 0 auto;
   border-top: 1px solid var(--border);
 }
@@ -681,7 +681,7 @@ a {
 
 .guide-prompt {
   position: fixed;
-  right: max(1rem, calc((100vw - 1600px) / 2));
+  right: max(1rem, calc((100vw - 1440px) / 2));
   bottom: 1rem;
   z-index: 90;
   display: grid;
@@ -780,7 +780,7 @@ a {
 }
 
 .page-shell {
-  width: min(1600px, calc(100% - clamp(2rem, 8vw, 8rem)));
+  width: min(1440px, calc(100% - clamp(2rem, 8vw, 8rem)));
   margin: 0 auto;
   padding: 1rem 0 4rem;
 }
@@ -5423,7 +5423,7 @@ button.portfolio-image-tile {
 /* Let wide displays use the viewport instead of leaving a narrow centered column. */
 @media (min-width: 901px) {
   .page-shell {
-    width: min(1600px, calc(100% - clamp(2rem, 8vw, 8rem)));
+    width: min(1440px, calc(100% - clamp(2rem, 8vw, 8rem)));
   }
 
   .hero-grid {
@@ -5453,11 +5453,11 @@ button.portfolio-image-tile {
   }
 
   .hero-copy h1 {
-    font-size: clamp(5rem, 5.2vw, 6rem);
+    font-size: clamp(4.5rem, 4.6vw, 5.25rem);
   }
 
   .profile-image-container {
-    width: min(100%, 440px);
+    width: min(100%, 400px);
   }
 }
 
