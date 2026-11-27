@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, Github, Globe2, HelpCircle, Moon, Sun, Terminal, X } from 'lucide-react';
+import { BarChart3, Github, Globe2, HelpCircle, Mail, MapPin, Moon, Phone, Sun, Terminal, X } from 'lucide-react';
 import { focusAreas, heroData } from '../data/portfolioData';
 import { trackEvent } from '../utils/analytics';
 import GitHubContributions from './GitHubContributions';
@@ -238,11 +238,25 @@ export default function Hero({
           </motion.p>
 
           <motion.div variants={fadeInUp} className="hero-meta">
-            {hero.meta.map((item) => (
-              <span key={item} className="hero-meta-item">
-                {item}
-              </span>
-            ))}
+            {hero.meta.map((item, index) => {
+              const Icon = [MapPin, Phone, Mail][index] ?? MapPin;
+              const href = index === 1
+                ? `tel:${item.replace(/[^+\d]/g, '')}`
+                : index === 2
+                  ? `mailto:${item}`
+                  : undefined;
+              const content = <><Icon size={16} aria-hidden="true" /><span>{item}</span></>;
+
+              return href ? (
+                <a key={item} className="hero-meta-item" href={href}>
+                  {content}
+                </a>
+              ) : (
+                <span key={item} className="hero-meta-item">
+                  {content}
+                </span>
+              );
+            })}
           </motion.div>
 
           <motion.div variants={fadeInUp} className="hero-actions" data-tour="hero-actions">
