@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Hero from './components/Hero';
 import PortfolioGuide from './components/PortfolioGuide';
@@ -8,12 +8,22 @@ import { portfolioContent } from './data/portfolioData';
 import { startTimeOnPageTracking, trackPageView } from './utils/analytics';
 import { shouldUseLitePerformanceMode } from './utils/performance';
 import { fetchStoredMoments } from './utils/moments';
-import PortfolioIntro from './components/PortfolioIntro';
+import AIIntro, { INTRO_DURATION } from './components/AIIntro';
 import SiteFooter from './components/SiteFooter';
 
 const AnalyticsPage = lazy(() => import('./components/AnalyticsPage'));
 const GradeAdminPage = lazy(() => import('./components/GradeAdminPage'));
 const GradesPage = lazy(() => import('./components/GradesPage'));
+const INTRO_SESSION_KEY = 'portfolio-intro-played';
+
+function shouldShowIntro() {
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    return window.sessionStorage.getItem(INTRO_SESSION_KEY) !== 'true';
+  } catch {
+    return true;
+  }
+}
 
 function getStoredTheme() {
   const storedTheme = localStorage.getItem('portfolio-theme');
@@ -50,9 +60,7 @@ function App() {
     document.documentElement.dataset.performance = enabled ? 'lite' : 'full';
     return enabled;
   });
-  // The intro is part of the first impression, including on mobile devices.
-  // Lite mode reduces the rest of the page effects but must not skip it.
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(shouldShowIntro);
   const [currentHash, setCurrentHash] = useState(() => window.location.hash);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [showGuidePrompt, setShowGuidePrompt] = useState(
@@ -78,9 +86,42 @@ function App() {
   const isGradeAdminPage = currentHash.startsWith('#grade-admin');
   const activeGradeId = currentHash.startsWith('#grades-') ? currentHash.slice('#grades-'.length) : '';
 
+  const completeIntro = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+    } catch {
+      // The intro still closes when storage is unavailable.
+    }
+    setShowIntro(false);
+  }, []);
+
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setShowIntro(false), 1600);
+    if (!showIntro) return undefined;
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+    } catch {
+      // The timed fallback still reveals the page if session storage is disabled.
+    }
+    const introTimer = window.setTimeout(completeIntro, INTRO_DURATION + 400);
     return () => window.clearTimeout(introTimer);
+  }, [completeIntro, showIntro]);
+
+  useEffect(() => {
+    let idleTimer = 0;
+    const markScrolling = () => {
+      document.documentElement.classList.add('is-scrolling');
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        document.documentElement.classList.remove('is-scrolling');
+      }, 160);
+    };
+
+    window.addEventListener('scroll', markScrolling, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', markScrolling);
+      window.clearTimeout(idleTimer);
+      document.documentElement.classList.remove('is-scrolling');
+    };
   }, []);
 
   useEffect(() => {
@@ -182,8 +223,8 @@ function App() {
     <div id="top" className={`page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`}>
       <AnimatePresence>
         {showIntro ? (
-          <PortfolioIntro
-            onComplete={() => setShowIntro(false)}
+          <AIIntro
+            onComplete={completeIntro}
             litePerformanceMode={litePerformanceMode}
             language={language}
           />

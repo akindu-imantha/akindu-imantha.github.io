@@ -5,12 +5,20 @@ export default function ScrollHint({ label = 'More below' }) {
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
+    let frame = 0;
+    let previousVisibility = false;
     const updateHint = () => {
-      const scrollPosition = window.scrollY + window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      const canScrollMore = scrollPosition < documentHeight - 16;
-
-      setShowHint(canScrollMore);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const scrollPosition = window.scrollY + window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        const canScrollMore = scrollPosition < documentHeight - 16;
+        if (canScrollMore !== previousVisibility) {
+          previousVisibility = canScrollMore;
+          setShowHint(canScrollMore);
+        }
+      });
     };
 
     updateHint();
@@ -20,6 +28,7 @@ export default function ScrollHint({ label = 'More below' }) {
     return () => {
       window.removeEventListener('scroll', updateHint);
       window.removeEventListener('resize', updateHint);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 

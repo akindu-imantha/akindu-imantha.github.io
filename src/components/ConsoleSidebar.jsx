@@ -11,9 +11,9 @@ export default function ConsoleSidebar({
   ui = {},
 }) {
   const listRef = useRef(null);
+  const mobileTabbarRef = useRef(null);
   const [showScrollHint, setShowScrollHint] = useState(false);
   const [showMobileTabbar, setShowMobileTabbar] = useState(false);
-  const [mobileTabbarLift, setMobileTabbarLift] = useState(0);
   const activeTabData = tabs.find((tab) => tab.id === activeTab);
   const scrollConsoleIntoView = () => {
     const consoleElement = document.getElementById('console');
@@ -67,6 +67,7 @@ export default function ConsoleSidebar({
 
     let hasReachedConsole = false;
     let frame = 0;
+    let previousVisibility = false;
     const visualViewport = window.visualViewport;
     const updatePosition = () => {
       frame = 0;
@@ -78,8 +79,12 @@ export default function ConsoleSidebar({
 
       const footerTopInVisibleViewport = footerRect.top - visibleViewportTop;
       const footerLift = Math.max(0, visibleViewportHeight - footerTopInVisibleViewport);
-      setShowMobileTabbar(hasReachedConsole && footerTopInVisibleViewport > -100);
-      setMobileTabbarLift((current) => Math.abs(current - footerLift) > 1 ? footerLift : current);
+      const shouldShow = hasReachedConsole && footerTopInVisibleViewport > -100;
+      if (shouldShow !== previousVisibility) {
+        previousVisibility = shouldShow;
+        setShowMobileTabbar(shouldShow);
+      }
+      mobileTabbarRef.current?.style.setProperty('--mobile-tabbar-lift', `${footerLift}px`);
     };
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updatePosition);
@@ -154,10 +159,11 @@ export default function ConsoleSidebar({
       </div>
 
       {createPortal(<nav
+        ref={mobileTabbarRef}
         className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
         aria-label={ui.mobileNavigationLabel ?? 'Portfolio sections'}
         aria-hidden={!showMobileTabbar}
-        style={{ '--mobile-tabbar-lift': `${mobileTabbarLift}px` }}
+        style={{ '--mobile-tabbar-lift': '0px' }}
       >
         <div className="mobile-tabbar-list">
           {tabs.map((tab) => {

@@ -509,6 +509,12 @@ body::after {
   opacity: 0.72;
 }
 
+html.is-scrolling body::before,
+html.is-scrolling body::after,
+html.is-scrolling .profile-dots {
+  animation-play-state: paused !important;
+}
+
 /* When the guide is open over Grades, stop background animations and filters to avoid global blur */
 body.guide-open-grades::before,
 body.guide-open-grades::after {

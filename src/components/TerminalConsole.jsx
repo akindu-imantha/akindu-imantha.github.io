@@ -57,14 +57,27 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   const activeTabIndex = Math.max(0, data.tabs.findIndex((tab) => tab.id === activeTab));
 
   useEffect(() => {
+    let frame = 0;
+    let previousVisibility = false;
     const updateScrollToTopVisibility = () => {
-      const consoleElement = document.getElementById('console');
-      setShowScrollToTop(Boolean(consoleElement && consoleElement.getBoundingClientRect().top < -180));
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const consoleElement = document.getElementById('console');
+        const shouldShow = Boolean(consoleElement && consoleElement.getBoundingClientRect().top < -180);
+        if (shouldShow !== previousVisibility) {
+          previousVisibility = shouldShow;
+          setShowScrollToTop(shouldShow);
+        }
+      });
     };
 
     updateScrollToTopVisibility();
     window.addEventListener('scroll', updateScrollToTopVisibility, { passive: true });
-    return () => window.removeEventListener('scroll', updateScrollToTopVisibility);
+    return () => {
+      window.removeEventListener('scroll', updateScrollToTopVisibility);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => () => window.clearTimeout(edgeFeedbackTimerRef.current), []);

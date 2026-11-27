@@ -15,9 +15,10 @@ export function shouldUseLitePerformanceMode() {
     connection?.saveData
       || ['slow-2g', '2g'].includes(connection?.effectiveType),
   );
+  const isTouchFirst = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+  const isCompactViewport = window.matchMedia?.('(max-width: 900px)').matches ?? false;
 
-  // Do not use device-memory or CPU guesses: they are inconsistent across
-  // browsers. Data Saver and the Network Information API are direct signals
-  // that downloading and painting the full visual treatment would be costly.
-  return Boolean(hasReducedMotion || isSlowConnection);
+  // Keep touch and compact layouts responsive by avoiding continuous blur,
+  // shadow, and live activity refresh work on the devices that need it most.
+  return Boolean(hasReducedMotion || isSlowConnection || isTouchFirst || isCompactViewport);
 }
