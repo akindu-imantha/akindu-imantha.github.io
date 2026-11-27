@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Hero from './components/Hero';
 import PortfolioGuide from './components/PortfolioGuide';
 import ScrollHint from './components/ScrollHint';
@@ -32,10 +32,10 @@ const guidePromptCopy = {
     dismiss: 'No thanks',
   },
   si: {
-    title: 'Quick guide ekak onida?',
-    text: 'Main sections tika ikmanata pennanna puluwan. One nathnam normal widiyata browse karanna.',
-    start: 'Guide eka start',
-    dismiss: 'Epa',
+    title: 'ඉක්මන් මාර්ගෝපදේශයක් අවශ්‍යද?',
+    text: 'ප්‍රධාන කොටස් කෙටියෙන් හඳුන්වා දෙන්නම්. කැමති නම් මෙය මඟහැර සාමාන්‍ය ලෙස බලන්න.',
+    start: 'මාර්ගෝපදේශය අරඹන්න',
+    dismiss: 'දැන් එපා',
   },
 };
 
@@ -79,7 +79,7 @@ function App() {
   const activeGradeId = currentHash.startsWith('#grades-') ? currentHash.slice('#grades-'.length) : '';
 
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setShowIntro(false), 2800);
+    const introTimer = window.setTimeout(() => setShowIntro(false), 1600);
     return () => window.clearTimeout(introTimer);
   }, []);
 
@@ -178,6 +178,7 @@ function App() {
   const guidePrompt = guidePromptCopy[language] ?? guidePromptCopy.en;
 
   return (
+    <MotionConfig reducedMotion="user">
     <div id="top" className={`page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`}>
       <AnimatePresence>
         {showIntro ? (
@@ -252,6 +253,7 @@ function App() {
         </>
       )}
     </div>
+    </MotionConfig>
   );
 }
 

@@ -1,4 +1,5 @@
 import { ChevronRight, Search } from 'lucide-react';
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 
 export default function ConsoleSidebar({
@@ -66,14 +67,18 @@ export default function ConsoleSidebar({
 
     let hasReachedConsole = false;
     let frame = 0;
+    const visualViewport = window.visualViewport;
     const updatePosition = () => {
       frame = 0;
       const consoleRect = consoleElement.getBoundingClientRect();
       const footerRect = footerElement.getBoundingClientRect();
-      if (consoleRect.top < window.innerHeight * 0.75) hasReachedConsole = true;
+      const visibleViewportHeight = visualViewport?.height ?? window.innerHeight;
+      const visibleViewportTop = visualViewport?.offsetTop ?? 0;
+      if (consoleRect.top - visibleViewportTop < visibleViewportHeight * 0.75) hasReachedConsole = true;
 
-      const footerLift = Math.max(0, window.innerHeight - footerRect.top);
-      setShowMobileTabbar(hasReachedConsole && footerRect.top > -100);
+      const footerTopInVisibleViewport = footerRect.top - visibleViewportTop;
+      const footerLift = Math.max(0, visibleViewportHeight - footerTopInVisibleViewport);
+      setShowMobileTabbar(hasReachedConsole && footerTopInVisibleViewport > -100);
       setMobileTabbarLift((current) => Math.abs(current - footerLift) > 1 ? footerLift : current);
     };
     const scheduleUpdate = () => {
@@ -83,9 +88,13 @@ export default function ConsoleSidebar({
     updatePosition();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
+    visualViewport?.addEventListener('resize', scheduleUpdate);
+    visualViewport?.addEventListener('scroll', scheduleUpdate);
     return () => {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
+      visualViewport?.removeEventListener('resize', scheduleUpdate);
+      visualViewport?.removeEventListener('scroll', scheduleUpdate);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -144,7 +153,7 @@ export default function ConsoleSidebar({
         </div>
       </div>
 
-      <nav
+      {createPortal(<nav
         className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
         aria-label={ui.mobileNavigationLabel ?? 'Portfolio sections'}
         aria-hidden={!showMobileTabbar}
@@ -162,6 +171,7 @@ export default function ConsoleSidebar({
                 onClick={() => handleMobileTabChange(tab.id)}
                 aria-label={tab.label}
                 aria-current={activeTab === tab.id && !searchQuery ? 'page' : undefined}
+                disabled={!showMobileTabbar}
               >
                 <Icon size={18} aria-hidden="true" />
                 <span>{tab.label}</span>
@@ -169,7 +179,7 @@ export default function ConsoleSidebar({
             );
           })}
         </div>
-      </nav>
+      </nav>, document.body)}
     </>
   );
 }

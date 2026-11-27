@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 
-export default function PortfolioIntro({ onComplete, litePerformanceMode = false }) {
-  const displayName = 'Akindu Imantha';
+export default function PortfolioIntro({ onComplete, litePerformanceMode = false, language = 'en' }) {
+  const isSinhala = language === 'si';
+  const displayName = isSinhala ? 'අකිඳු ඉමන්ත' : 'Akindu Imantha';
   return (
     <motion.section
       className={`portfolio-intro ${litePerformanceMode ? 'portfolio-intro--lite' : ''}`}
-      aria-label={`Loading ${displayName} portfolio`}
+      aria-label={isSinhala ? `${displayName} කළඹ සූදානම් වෙමින්` : `Loading ${displayName} portfolio`}
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: litePerformanceMode ? 0.16 : 0.28, ease: 'easeOut' }}
@@ -17,7 +18,7 @@ export default function PortfolioIntro({ onComplete, litePerformanceMode = false
         <span />
       </div>
       <button className="portfolio-intro-skip" type="button" onClick={onComplete}>
-        Skip intro
+        {isSinhala ? 'මඟ හරින්න' : 'Skip intro'}
       </button>
       <div className="portfolio-intro-content">
         <p className="portfolio-intro-command">./initialize-portfolio</p>
@@ -26,7 +27,7 @@ export default function PortfolioIntro({ onComplete, litePerformanceMode = false
             className="portfolio-intro-initial portfolio-intro-initial--a"
             initial={{ opacity: 0, x: -76, rotate: -14 }}
             animate={{ opacity: 1, x: 0, rotate: 0 }}
-            transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="portfolio-intro-letter portfolio-intro-letter--a">AI</span>
             <span className="portfolio-intro-initial-name">{displayName}</span>
@@ -36,9 +37,9 @@ export default function PortfolioIntro({ onComplete, litePerformanceMode = false
           className="portfolio-intro-status"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.35, delay: 1.08 }}
+          transition={{ duration: 0.3, delay: 0.72 }}
         >
-          <i /> PORTFOLIO READY
+          <i /> {isSinhala ? 'කළඹ සූදානම්' : 'PORTFOLIO READY'}
         </motion.p>
       </div>
       <div className="portfolio-intro-progress" aria-hidden="true"><span /></div>
