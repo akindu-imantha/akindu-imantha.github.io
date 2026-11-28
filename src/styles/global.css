@@ -4835,7 +4835,7 @@ button.portfolio-image-tile {
     position: fixed;
     left: 0.65rem;
     right: 0.65rem;
-    bottom: auto;
+    bottom: calc(0.65rem + env(safe-area-inset-bottom));
     z-index: 80;
     display: block;
     padding: 0.45rem;
@@ -4848,7 +4848,7 @@ button.portfolio-image-tile {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(6px);
+    transform: translateY(calc(100% + 1.25rem));
     transition: opacity 180ms ease, transform 220ms ease, visibility 220ms ease;
   }
 
@@ -6462,7 +6462,7 @@ select {
   .mobile-tabbar {
     left: 0.45rem;
     right: 0.45rem;
-    bottom: auto;
+    bottom: calc(0.45rem + env(safe-area-inset-bottom));
     border-radius: 16px;
   }
 
@@ -6828,7 +6828,7 @@ select {
   .mobile-tabbar {
     left: 0.45rem;
     right: 0.45rem;
-    bottom: auto;
+    bottom: calc(0.45rem + env(safe-area-inset-bottom));
     padding: 0.4rem;
     border-color: color-mix(in srgb, var(--accent) 32%, transparent);
     border-radius: 18px;
