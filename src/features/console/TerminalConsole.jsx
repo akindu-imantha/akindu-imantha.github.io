@@ -38,6 +38,8 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   const [showMobileTabbar, setShowMobileTabbar] = useState(false);
   const touchStartRef = useRef(null);
   const mobileTabbarRef = useRef(null);
+  const bottomTabAdvanceLockRef = useRef(false);
+  const bottomTabAdvanceTimerRef = useRef(0);
   const edgeFeedbackTimerRef = useRef(null);
 
   const ActiveTab = tabComponents[activeTab] ?? tabComponents.about;
@@ -134,7 +136,10 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
     };
   }, []);
 
-  useEffect(() => () => window.clearTimeout(edgeFeedbackTimerRef.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(edgeFeedbackTimerRef.current);
+    window.clearTimeout(bottomTabAdvanceTimerRef.current);
+  }, []);
 
   const showEdgeFeedback = (message) => {
     setEdgeFeedback(message);
@@ -148,11 +153,63 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
     consoleElement?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
-  const handleMobileTabChange = (tabId) => {
+  const selectTab = (tabId) => {
     onTabChange?.(tabId);
     setSearchQuery('');
     requestAnimationFrame(scrollCurrentTabToTop);
   };
+
+  useEffect(() => {
+    let touchStartY = null;
+
+    const isAtPageBottom = () => {
+      const documentHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      return window.scrollY + window.innerHeight >= documentHeight - 3;
+    };
+
+    const advanceTab = () => {
+      const currentIndex = data.tabs.findIndex((tab) => tab.id === activeTab);
+      const nextTab = data.tabs[currentIndex + 1];
+      if (!nextTab) return false;
+      if (bottomTabAdvanceLockRef.current) return true;
+
+      bottomTabAdvanceLockRef.current = true;
+      bottomTabAdvanceTimerRef.current = window.setTimeout(() => {
+        bottomTabAdvanceLockRef.current = false;
+      }, 700);
+      setShowSwipeHint(false);
+      selectTab(nextTab.id);
+      return true;
+    };
+
+    const handleWheel = (event) => {
+      if (event.deltaY <= 0 || !isAtPageBottom()) return;
+      if (advanceTab()) event.preventDefault();
+    };
+
+    const handleTouchStart = (event) => {
+      touchStartY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    };
+
+    const handleTouchMove = (event) => {
+      if (touchStartY === null || !isAtPageBottom() || event.touches.length !== 1) return;
+      const currentY = event.touches[0].clientY;
+      if (touchStartY - currentY < 48) return;
+      if (advanceTab()) {
+        event.preventDefault();
+        touchStartY = null;
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false });
+    return () => {
+      window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+    };
+  }, [activeTab, data.tabs, onTabChange]);
 
   const handleTouchStart = (event) => {
     if (
@@ -193,8 +250,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
       return;
     }
 
-    onTabChange?.(nextTab.id);
-    setSearchQuery('');
+    selectTab(nextTab.id);
     setShowSwipeHint(false);
   };
 
@@ -222,10 +278,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
         <div className="console-body">
           <ConsoleSidebar
             activeTab={activeTab}
-            onTabChange={(tabId) => {
-              onTabChange?.(tabId);
-              setSearchQuery('');
-            }}
+            onTabChange={selectTab}
             onSearchChange={setSearchQuery}
             searchQuery={searchQuery}
             tabs={data.tabs}
@@ -283,7 +336,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
                   key={tab.id}
                   type="button"
                   className={`mobile-tabbar-btn ${isActive ? 'active' : ''}`}
-                  onClick={() => handleMobileTabChange(tab.id)}
+                  onClick={() => selectTab(tab.id)}
                   aria-label={tab.label}
                   aria-current={isActive ? 'page' : undefined}
                   disabled={!showMobileTabbar}
