@@ -1,5 +1,4 @@
 import { ChevronRight, Search } from 'lucide-react';
-import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 
 export default function ConsoleSidebar({
@@ -11,29 +10,8 @@ export default function ConsoleSidebar({
   ui = {},
 }) {
   const listRef = useRef(null);
-  const mobileTabbarRef = useRef(null);
   const [showScrollHint, setShowScrollHint] = useState(false);
-  const [showMobileTabbar, setShowMobileTabbar] = useState(false);
   const activeTabData = tabs.find((tab) => tab.id === activeTab);
-  const scrollConsoleIntoView = () => {
-    const consoleElement = document.getElementById('console');
-
-    if (!consoleElement) {
-      return;
-    }
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    consoleElement.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      block: 'start',
-    });
-  };
-
-  const handleMobileTabChange = (tabId) => {
-    onTabChange(tabId);
-    onSearchChange('');
-    requestAnimationFrame(scrollConsoleIntoView);
-  };
 
   useEffect(() => {
     const listElement = listRef.current;
@@ -59,60 +37,6 @@ export default function ConsoleSidebar({
       window.removeEventListener('resize', updateScrollHint);
     };
   }, [tabs.length]);
-
-  useEffect(() => {
-    const consoleElement = document.getElementById('console');
-    const footerElement = document.querySelector('.site-footer');
-    if (!consoleElement || !footerElement) return undefined;
-
-    let hasReachedConsole = false;
-    let frame = 0;
-    let previousVisibility = false;
-    let previousScrollY = window.scrollY;
-    let scrollDirection = 0;
-    const visualViewport = window.visualViewport;
-    const updatePosition = () => {
-      frame = 0;
-      const currentScrollY = window.scrollY;
-      const scrollDelta = currentScrollY - previousScrollY;
-      if (Math.abs(scrollDelta) > 6) {
-        scrollDirection = Math.sign(scrollDelta);
-        previousScrollY = currentScrollY;
-      }
-      const consoleRect = consoleElement.getBoundingClientRect();
-      const footerRect = footerElement.getBoundingClientRect();
-      const visibleViewportHeight = visualViewport?.height ?? window.innerHeight;
-      const visibleViewportTop = visualViewport?.offsetTop ?? 0;
-      if (consoleRect.top - visibleViewportTop < visibleViewportHeight * 0.75) hasReachedConsole = true;
-
-      const footerTopInVisibleViewport = footerRect.top - visibleViewportTop;
-      // Keep the floating bar inside the console section. As the footer comes
-      // into view, let the bar slide away instead of lifting it over the end
-      // of the terminal content.
-      const isInConsoleRange = hasReachedConsole && footerTopInVisibleViewport > visibleViewportHeight;
-      const shouldShow = isInConsoleRange && scrollDirection >= 0;
-      if (shouldShow !== previousVisibility) {
-        previousVisibility = shouldShow;
-        setShowMobileTabbar(shouldShow);
-      }
-    };
-    const scheduleUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(updatePosition);
-    };
-
-    updatePosition();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    visualViewport?.addEventListener('resize', scheduleUpdate);
-    visualViewport?.addEventListener('scroll', scheduleUpdate);
-    return () => {
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-      visualViewport?.removeEventListener('resize', scheduleUpdate);
-      visualViewport?.removeEventListener('scroll', scheduleUpdate);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
 
   return (
     <>
@@ -168,33 +92,6 @@ export default function ConsoleSidebar({
         </div>
       </div>
 
-      {createPortal(<nav
-        ref={mobileTabbarRef}
-        className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
-        aria-label={ui.mobileNavigationLabel ?? 'Portfolio sections'}
-        aria-hidden={!showMobileTabbar}
-      >
-        <div className="mobile-tabbar-list">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                className={`mobile-tabbar-btn ${activeTab === tab.id && !searchQuery ? 'active' : ''}`}
-                onClick={() => handleMobileTabChange(tab.id)}
-                aria-label={tab.label}
-                aria-current={activeTab === tab.id && !searchQuery ? 'page' : undefined}
-                disabled={!showMobileTabbar}
-              >
-                <Icon size={18} aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>, document.body)}
     </>
   );
 }

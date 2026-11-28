@@ -34,6 +34,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   const [showSwipeHint, setShowSwipeHint] = useState(true);
   const [edgeFeedback, setEdgeFeedback] = useState('');
   const [showScrollToTop, setShowScrollToTop] = useState(false);
+  const [showMobileTabbar, setShowMobileTabbar] = useState(false);
   const touchStartRef = useRef(null);
   const edgeFeedbackTimerRef = useRef(null);
 
@@ -80,6 +81,48 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
     };
   }, []);
 
+  useEffect(() => {
+    const consoleElement = document.getElementById('console');
+    if (!consoleElement) return undefined;
+
+    let frame = 0;
+    let previousScrollY = window.scrollY;
+    let scrollDirection = 0;
+    let previousVisibility = false;
+
+    const updateMobileTabbar = () => {
+      frame = 0;
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - previousScrollY;
+      if (Math.abs(scrollDelta) > 4) {
+        scrollDirection = Math.sign(scrollDelta);
+        previousScrollY = currentScrollY;
+      }
+
+      const consoleRect = consoleElement.getBoundingClientRect();
+      const isInsideConsole = consoleRect.top < window.innerHeight && consoleRect.bottom > 0;
+      const shouldShow = isInsideConsole && scrollDirection > 0;
+      if (shouldShow !== previousVisibility) {
+        previousVisibility = shouldShow;
+        setShowMobileTabbar(shouldShow);
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateMobileTabbar);
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    updateMobileTabbar();
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   useEffect(() => () => window.clearTimeout(edgeFeedbackTimerRef.current), []);
 
   const showEdgeFeedback = (message) => {
@@ -92,6 +135,12 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
     const consoleElement = document.getElementById('console');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     consoleElement?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const handleMobileTabChange = (tabId) => {
+    onTabChange?.(tabId);
+    setSearchQuery('');
+    requestAnimationFrame(scrollCurrentTabToTop);
   };
 
   const handleTouchStart = (event) => {
@@ -204,6 +253,34 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
             </Suspense>
           </div>
         </div>
+
+        <nav
+          className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
+          aria-label={data.ui?.mobileNavigationLabel ?? 'Portfolio sections'}
+          aria-hidden={!showMobileTabbar}
+        >
+          <div className="mobile-tabbar-list">
+            {data.tabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id && !searchQuery;
+
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`mobile-tabbar-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => handleMobileTabChange(tab.id)}
+                  aria-label={tab.label}
+                  aria-current={isActive ? 'page' : undefined}
+                  disabled={!showMobileTabbar}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
       </motion.div>
       <button
         type="button"
