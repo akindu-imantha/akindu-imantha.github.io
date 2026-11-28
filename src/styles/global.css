@@ -4835,7 +4835,7 @@ button.portfolio-image-tile {
     position: fixed;
     left: 0.65rem;
     right: 0.65rem;
-    bottom: calc(0.65rem + env(safe-area-inset-bottom) + var(--mobile-tabbar-lift, 0px));
+    bottom: calc(0.65rem + env(safe-area-inset-bottom));
     z-index: 80;
     display: block;
     padding: 0.45rem;
@@ -6462,7 +6462,7 @@ select {
   .mobile-tabbar {
     left: 0.45rem;
     right: 0.45rem;
-    bottom: calc(0.45rem + env(safe-area-inset-bottom) + var(--mobile-tabbar-lift, 0px));
+    bottom: calc(0.45rem + env(safe-area-inset-bottom));
     border-radius: 16px;
   }
 
@@ -6821,5 +6821,37 @@ select {
     padding: 0.65rem 0.7rem;
     border-radius: 12px;
     font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .mobile-tabbar {
+    left: 50%;
+    right: auto;
+    width: min(calc(100vw - 1rem), 38rem);
+    transform: translate(-50%, calc(100% + 1.25rem));
+    padding: 0.4rem;
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  }
+
+  .mobile-tabbar.is-visible {
+    transform: translate(-50%, 0);
+  }
+
+  .mobile-tabbar-btn {
+    min-height: 48px;
+    gap: 0.24rem;
+    border-radius: 12px;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .mobile-tabbar-btn.active {
+    font-weight: 700;
+  }
+
+  [data-theme='light'] .mobile-tabbar {
+    border-color: rgba(37, 99, 235, 0.22);
   }
 }

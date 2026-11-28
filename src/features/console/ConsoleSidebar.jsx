@@ -86,14 +86,15 @@ export default function ConsoleSidebar({
       if (consoleRect.top - visibleViewportTop < visibleViewportHeight * 0.75) hasReachedConsole = true;
 
       const footerTopInVisibleViewport = footerRect.top - visibleViewportTop;
-      const footerLift = Math.max(0, visibleViewportHeight - footerTopInVisibleViewport);
-      const isInConsoleRange = hasReachedConsole && footerTopInVisibleViewport > -100;
+      // Keep the floating bar inside the console section. As the footer comes
+      // into view, let the bar slide away instead of lifting it over the end
+      // of the terminal content.
+      const isInConsoleRange = hasReachedConsole && footerTopInVisibleViewport > visibleViewportHeight;
       const shouldShow = isInConsoleRange && scrollDirection >= 0;
       if (shouldShow !== previousVisibility) {
         previousVisibility = shouldShow;
         setShowMobileTabbar(shouldShow);
       }
-      mobileTabbarRef.current?.style.setProperty('--mobile-tabbar-lift', `${footerLift}px`);
     };
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updatePosition);
@@ -172,7 +173,6 @@ export default function ConsoleSidebar({
         className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
         aria-label={ui.mobileNavigationLabel ?? 'Portfolio sections'}
         aria-hidden={!showMobileTabbar}
-        style={{ '--mobile-tabbar-lift': '0px' }}
       >
         <div className="mobile-tabbar-list">
           {tabs.map((tab) => {
