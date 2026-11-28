@@ -28,7 +28,7 @@ const profileCards = [
 
 export default function AboutTab({ data = {} }) {
   const section = data.sections?.about ?? {
-    eyebrow: './about.sh',
+    eyebrow: 'src/features/console/tabs/about.sh',
     title: 'Full-Stack Developer, Graphic Designer & Cybersecurity Undergraduate.',
     text: 'I am a full-stack developer and graphic designer currently pursuing a degree in cybersecurity. I combine clean visual design, practical code, and security-minded thinking to create digital experiences that look sharp, work smoothly, and solve real problems.',
   };

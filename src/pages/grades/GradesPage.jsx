@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, GraduationCap, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { academicGrades, portfolioContent } from '../data/portfolioData';
-import { fetchStoredAcademicGrades } from '../utils/grades';
-import SectionTitle from './SectionTitle';
-import { fadeInUp, staggerContainer } from './motionVariants';
+import { academicGrades, portfolioContent } from '../../data/portfolioData';
+import { fetchStoredAcademicGrades } from '../../utils/grades';
+import SectionTitle from '../../features/console/SectionTitle';
+import { fadeInUp, staggerContainer } from '../../features/console/motionVariants';
 
 const gradePoints = {
   'A+': 4.2,
@@ -139,7 +139,7 @@ export default function GradesPage({ content = portfolioContent.en, activeGradeI
           className="console-section grades-section"
         >
           <SectionTitle
-            eyebrow={ui.gradesEyebrow ?? './grades.sh'}
+            eyebrow={ui.gradesEyebrow ?? 'src/pages/grades.sh'}
             title={ui.gradesTitle ?? 'Subjects and grades'}
             text={
               ui.gradesText ??

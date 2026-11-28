@@ -1,8 +1,8 @@
 import { BarChart3, Bot, Clock3, GraduationCap, Lock, MousePointerClick, MonitorSmartphone, RefreshCw, Repeat2, Save, ShieldAlert, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { clearAnalyticsSummary, fetchAnalyticsSummary } from '../utils/analytics';
-import { imageBar as defaultImageBar } from '../data/portfolioData';
-import { fetchStoredMoments, saveStoredMoments } from '../utils/moments';
+import { clearAnalyticsSummary, fetchAnalyticsSummary } from '../../utils/analytics';
+import { imageBar as defaultImageBar } from '../../data/portfolioData';
+import { fetchStoredMoments, saveStoredMoments } from '../../utils/moments';
 
 const TOKEN_KEY = 'portfolio-analytics-token';
 

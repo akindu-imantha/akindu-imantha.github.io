@@ -18,7 +18,7 @@ export const heroData = {
     'Information Technology undergraduate focused on practical web interfaces, backend presentation, and application building with both web and desktop development experience.',
   meta: ['Rathnapura, Sri Lanka', '(+94) 70 110 7126', 'akindu666imantha@gmail.com'],
   primaryAction: { href: '#console', label: 'View Details' },
-  secondaryAction: { href: './Akindu-Imantha-CV.pdf', label: 'Download CV' },
+  secondaryAction: { href: './documents/Akindu-Imantha-CV.pdf', label: 'Download CV' },
   tertiaryAction: { href: 'https://github.com/akindu-imantha', label: 'GitHub' },
   profileImage: './images/profile-hero-cutout.png',
   profileImageAlt: 'Akindu Imantha',

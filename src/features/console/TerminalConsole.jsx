@@ -10,7 +10,7 @@ import {
   tabs,
   technicalSkills,
   tools,
-} from '../data/portfolioData';
+} from '../../data/portfolioData';
 import ConsoleSidebar from './ConsoleSidebar';
 import { terminalScale } from './motionVariants';
 

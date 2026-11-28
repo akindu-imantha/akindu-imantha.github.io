@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { useCallback, useState } from 'react';
-import { creativeProfile, technicalSkills, tools } from '../../data/portfolioData';
-import { SkillMeter, SkillOrb, SkillPill } from '../../utils/skillIcons';
+import { creativeProfile, technicalSkills, tools } from '../../../data/portfolioData';
+import { SkillMeter, SkillOrb, SkillPill } from '../../skills/skillIcons';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
 
@@ -12,7 +12,7 @@ export default function SkillsTab({ data = {} }) {
   const toolItems = data.tools ?? tools;
   const profile = data.creativeProfile ?? creativeProfile;
   const section = data.sections?.skills ?? {
-    eyebrow: './skills.sh',
+    eyebrow: 'src/features/console/tabs/skills.sh',
     title: 'Technical capabilities',
     text: 'This section focuses on the technical skills, tools, and software I use across development and creative work.',
   };

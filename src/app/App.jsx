@@ -1,19 +1,19 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import Hero from './components/Hero';
-import PortfolioGuide from './components/PortfolioGuide';
-import ScrollHint from './components/ScrollHint';
-import TerminalConsole from './components/TerminalConsole';
-import { portfolioContent } from './data/portfolioData';
-import { startTimeOnPageTracking, trackPageView } from './utils/analytics';
-import { shouldUseLitePerformanceMode } from './utils/performance';
-import { fetchStoredMoments } from './utils/moments';
-import AIIntro, { INTRO_DURATION } from './components/AIIntro';
-import SiteFooter from './components/SiteFooter';
+import Hero from '../features/hero/Hero';
+import PortfolioGuide from '../features/guide/PortfolioGuide';
+import ScrollHint from '../features/scroll/ScrollHint';
+import TerminalConsole from '../features/console/TerminalConsole';
+import { portfolioContent } from '../data/portfolioData';
+import { startTimeOnPageTracking, trackPageView } from '../utils/analytics';
+import { shouldUseLitePerformanceMode } from '../utils/performance';
+import { fetchStoredMoments } from '../utils/moments';
+import AIIntro, { INTRO_DURATION } from '../features/intro/AIIntro';
+import SiteFooter from '../features/footer/SiteFooter';
 
-const AnalyticsPage = lazy(() => import('./components/AnalyticsPage'));
-const GradeAdminPage = lazy(() => import('./components/GradeAdminPage'));
-const GradesPage = lazy(() => import('./components/GradesPage'));
+const AnalyticsPage = lazy(() => import('../pages/analytics/AnalyticsPage'));
+const GradeAdminPage = lazy(() => import('../pages/grade-admin/GradeAdminPage'));
+const GradesPage = lazy(() => import('../pages/grades/GradesPage'));
 const INTRO_SESSION_KEY = 'portfolio-intro-played';
 
 function shouldShowIntro() {

@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BarChart3, Github, Globe2, HelpCircle, Mail, MapPin, Moon, Phone, Sun, Terminal, X } from 'lucide-react';
-import { focusAreas, heroData } from '../data/portfolioData';
-import { trackEvent } from '../utils/analytics';
+import { focusAreas, heroData } from '../../data/portfolioData';
+import { trackEvent } from '../../utils/analytics';
 import GitHubContributions from './GitHubContributions';
-import { fadeInUp, staggerContainer } from './motionVariants';
+import { fadeInUp, staggerContainer } from '../console/motionVariants';
 
 function PortfolioImageLightbox({ item, onClose }) {
   const gallery = item?.gallery?.length ? item.gallery : item ? [{ src: item.src, alt: item.alt }] : [];

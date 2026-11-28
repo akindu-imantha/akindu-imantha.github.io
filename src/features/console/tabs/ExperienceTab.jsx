@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { experience } from '../../data/portfolioData';
+import { experience } from '../../../data/portfolioData';
 import ExperienceCard from '../ExperienceCard';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
@@ -7,7 +7,7 @@ import { fadeInUp, staggerContainer } from '../motionVariants';
 export default function ExperienceTab({ data = {} }) {
   const experienceItems = data.experience ?? experience;
   const section = data.sections?.experience ?? {
-    eyebrow: './experience.sh',
+    eyebrow: 'src/features/console/tabs/experience.sh',
     title: 'Leadership and community involvement',
     text: 'My background also includes programme participation and field-based work that developed communication and coordination skills.',
   };

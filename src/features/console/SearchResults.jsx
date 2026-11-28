@@ -6,12 +6,12 @@ import {
   projects,
   technicalSkills,
   tools,
-} from '../data/portfolioData';
+} from '../../data/portfolioData';
 import ExperienceCard from './ExperienceCard';
 import ProjectCard from './ProjectCard';
 import SectionTitle from './SectionTitle';
 import { fadeInUp, staggerContainer } from './motionVariants';
-import { SkillPill } from '../utils/skillIcons';
+import { SkillPill } from '../skills/skillIcons';
 
 export default function SearchResults({ searchQuery, data = {} }) {
   const query = searchQuery.trim().toLowerCase();

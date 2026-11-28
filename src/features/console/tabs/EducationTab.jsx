@@ -1,9 +1,9 @@
 import { FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { certifications, education } from '../../data/portfolioData';
-import { fetchStoredAcademicGrades } from '../../utils/grades';
-import { fetchStoredCertificates } from '../../utils/certificates';
+import { certifications, education } from '../../../data/portfolioData';
+import { fetchStoredAcademicGrades } from '../../../utils/grades';
+import { fetchStoredCertificates } from '../../../utils/certificates';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
 
@@ -46,7 +46,7 @@ export default function EducationTab({ data = {} }) {
       .map((certificate) => ({ name: certificate.name, icon: FileText, certificate })),
   ];
   const section = data.sections?.education ?? {
-    eyebrow: './education.sh',
+    eyebrow: 'src/features/console/tabs/education.sh',
     title: 'Academic background',
     text: 'My studies combine school qualifications, undergraduate IT learning, and completed courses or certifications that support my technical foundation.',
   };

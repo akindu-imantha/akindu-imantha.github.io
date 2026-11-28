@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { Check, Copy, Send } from 'lucide-react';
 import { useState } from 'react';
-import { contactLinks } from '../../data/portfolioData';
-import { trackEvent } from '../../utils/analytics';
+import { contactLinks } from '../../../data/portfolioData';
+import { trackEvent } from '../../../utils/analytics';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
 
@@ -30,7 +30,7 @@ function getContactApiUrl() {
 export default function ContactTab({ data = {} }) {
   const links = data.contactLinks ?? contactLinks;
   const section = data.sections?.contact ?? {
-    eyebrow: './contact.sh',
+    eyebrow: 'src/features/console/tabs/contact.sh',
     title: 'Get in touch',
     text: 'Open for opportunities, collaboration, and portfolio discussions.',
   };

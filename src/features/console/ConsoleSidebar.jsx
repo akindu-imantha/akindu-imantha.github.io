@@ -68,9 +68,17 @@ export default function ConsoleSidebar({
     let hasReachedConsole = false;
     let frame = 0;
     let previousVisibility = false;
+    let previousScrollY = window.scrollY;
+    let scrollDirection = 0;
     const visualViewport = window.visualViewport;
     const updatePosition = () => {
       frame = 0;
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - previousScrollY;
+      if (Math.abs(scrollDelta) > 6) {
+        scrollDirection = Math.sign(scrollDelta);
+        previousScrollY = currentScrollY;
+      }
       const consoleRect = consoleElement.getBoundingClientRect();
       const footerRect = footerElement.getBoundingClientRect();
       const visibleViewportHeight = visualViewport?.height ?? window.innerHeight;
@@ -79,7 +87,8 @@ export default function ConsoleSidebar({
 
       const footerTopInVisibleViewport = footerRect.top - visibleViewportTop;
       const footerLift = Math.max(0, visibleViewportHeight - footerTopInVisibleViewport);
-      const shouldShow = hasReachedConsole && footerTopInVisibleViewport > -100;
+      const isInConsoleRange = hasReachedConsole && footerTopInVisibleViewport > -100;
+      const shouldShow = isInConsoleRange && scrollDirection >= 0;
       if (shouldShow !== previousVisibility) {
         previousVisibility = shouldShow;
         setShowMobileTabbar(shouldShow);

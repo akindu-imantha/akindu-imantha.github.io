@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { projects } from '../../data/portfolioData';
+import { projects } from '../../../data/portfolioData';
 import ProjectCard from '../ProjectCard';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
@@ -10,7 +10,7 @@ export default function ProjectsTab({ data = {} }) {
   const [activeFeaturedProject, setActiveFeaturedProject] = useState(0);
   const projectItems = data.projects ?? projects;
   const section = data.sections?.projects ?? {
-    eyebrow: './projects.sh',
+    eyebrow: 'src/features/console/tabs/projects.sh',
     title: 'Selected work',
     text: 'The strongest builds are highlighted first, while private and supporting work stays visible in a cleaner secondary layout.',
   };

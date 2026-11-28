@@ -1,9 +1,9 @@
 import { ArrowLeft, FileText, GraduationCap, Image as ImageIcon, Lock, Plus, RefreshCw, Save, Trash2, Upload } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { academicGrades, certifications } from '../data/portfolioData';
-import { fetchAnalyticsSummary } from '../utils/analytics';
-import { fetchStoredAcademicGrades, saveStoredAcademicGrades } from '../utils/grades';
-import { deleteStoredCertificate, fetchStoredCertificates, uploadStoredCertificate } from '../utils/certificates';
+import { academicGrades, certifications } from '../../data/portfolioData';
+import { fetchAnalyticsSummary } from '../../utils/analytics';
+import { fetchStoredAcademicGrades, saveStoredAcademicGrades } from '../../utils/grades';
+import { deleteStoredCertificate, fetchStoredCertificates, uploadStoredCertificate } from '../../utils/certificates';
 
 const TOKEN_KEY = 'portfolio-analytics-token';
 const gradeOptions = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'E', 'F', 'Pending'];

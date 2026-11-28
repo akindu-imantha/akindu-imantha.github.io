@@ -1,5 +1,5 @@
 import { ArrowUpRight, Facebook, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
-import { heroData } from '../data/portfolioData';
+import { heroData } from '../../data/portfolioData';
 
 const profiles = [
   { label: 'Facebook', href: 'https://www.facebook.com/akindu.wimantha/', Icon: Facebook },
