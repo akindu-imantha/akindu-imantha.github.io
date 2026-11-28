@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 import {
   certifications,
@@ -84,6 +85,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   useEffect(() => {
     const consoleElement = document.getElementById('console');
     if (!consoleElement) return undefined;
+    const footerElement = document.querySelector('.site-footer');
 
     let frame = 0;
     let previousScrollY = window.scrollY;
@@ -100,7 +102,11 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
       }
 
       const consoleRect = consoleElement.getBoundingClientRect();
-      const isInsideConsole = consoleRect.top < window.innerHeight && consoleRect.bottom > 0;
+      const footerTop = footerElement?.getBoundingClientRect().top ?? window.innerHeight;
+      const isInsideConsole =
+        consoleRect.top < window.innerHeight &&
+        consoleRect.bottom > 0 &&
+        footerTop >= window.innerHeight;
       const shouldShow = isInsideConsole && scrollDirection > 0;
       if (shouldShow !== previousVisibility) {
         previousVisibility = shouldShow;
@@ -254,6 +260,8 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
           </div>
         </div>
 
+      </motion.div>
+      {createPortal(
         <nav
           className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
           aria-label={data.ui?.mobileNavigationLabel ?? 'Portfolio sections'}
@@ -280,8 +288,9 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
               );
             })}
           </div>
-        </nav>
-      </motion.div>
+        </nav>,
+        document.body,
+      )}
       <button
         type="button"
         className={`mobile-scroll-to-top ${showScrollToTop ? 'is-visible' : ''}`}

@@ -4832,9 +4832,11 @@ button.portfolio-image-tile {
   }
 
   .mobile-tabbar {
-    position: static;
-    width: min(calc(100% - 1rem), 38rem);
-    margin: 0.65rem auto 0.75rem;
+    position: fixed;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    z-index: 80;
     display: block;
     padding: 0.45rem;
     border: 1px solid rgba(139, 92, 246, 0.2);
@@ -4846,13 +4848,15 @@ button.portfolio-image-tile {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 160ms ease, visibility 160ms ease;
+    transform: translateY(calc(100% + 1.25rem));
+    transition: opacity 180ms ease, transform 220ms ease, visibility 220ms ease;
   }
 
   .mobile-tabbar.is-visible {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transform: translateY(0);
   }
 
   [data-theme='light'] .mobile-tabbar {
@@ -6822,19 +6826,14 @@ select {
 
 @media (max-width: 900px) {
   .mobile-tabbar {
-    position: static;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    width: min(calc(100% - 1rem), 38rem);
-    margin: 0.65rem auto 0.75rem;
-    transform: none;
+    left: 0.45rem;
+    right: 0.45rem;
+    bottom: calc(0.45rem + env(safe-area-inset-bottom));
     padding: 0.4rem;
     border-color: color-mix(in srgb, var(--accent) 32%, transparent);
     border-radius: 18px;
     box-shadow: none;
     pointer-events: auto;
-    transition: opacity 160ms ease, visibility 160ms ease;
   }
 
   .mobile-tabbar-btn {
