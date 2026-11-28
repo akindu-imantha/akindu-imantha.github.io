@@ -37,6 +37,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   const [showScrollToTop, setShowScrollToTop] = useState(false);
   const [showMobileTabbar, setShowMobileTabbar] = useState(false);
   const touchStartRef = useRef(null);
+  const mobileTabbarRef = useRef(null);
   const edgeFeedbackTimerRef = useRef(null);
 
   const ActiveTab = tabComponents[activeTab] ?? tabComponents.about;
@@ -85,8 +86,9 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   useEffect(() => {
     const consoleElement = document.getElementById('console');
     if (!consoleElement) return undefined;
+    const footerElement = document.querySelector('.site-footer');
     const terminalElement = consoleElement.querySelector('.interactive-console');
-    if (!terminalElement) return undefined;
+    if (!footerElement || !terminalElement) return undefined;
 
     let frame = 0;
     let previousScrollY = window.scrollY;
@@ -103,6 +105,12 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
       }
 
       const terminalRect = terminalElement.getBoundingClientRect();
+      const footerTop = footerElement?.getBoundingClientRect().top ?? window.innerHeight;
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      // Hold the bar at the screen bottom until the footer enters, then lift it
+      // into the space above the footer so it never covers the footer content.
+      const footerLift = Math.max(0, viewportHeight - footerTop);
+      mobileTabbarRef.current?.style.setProperty('--mobile-tabbar-lift', `${footerLift}px`);
       const isInsideTerminal = terminalRect.top < window.innerHeight && terminalRect.bottom > 0;
       const shouldShow = isInsideTerminal && scrollDirection > 0;
       if (shouldShow !== previousVisibility) {
@@ -260,6 +268,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
       </motion.div>
       {createPortal(
         <nav
+          ref={mobileTabbarRef}
           className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
           aria-label={data.ui?.mobileNavigationLabel ?? 'Portfolio sections'}
           aria-hidden={!showMobileTabbar}

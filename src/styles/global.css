@@ -4238,7 +4238,7 @@ button.portfolio-image-tile {
   .guide-prompt {
     left: 0.65rem;
     right: 0.65rem;
-    bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    bottom: calc(0.65rem + env(safe-area-inset-bottom) + var(--mobile-tabbar-lift, 0px));
     width: auto;
     gap: 0.75rem;
     padding: 0.85rem;
@@ -6462,7 +6462,7 @@ select {
   .mobile-tabbar {
     left: 0.45rem;
     right: 0.45rem;
-    bottom: calc(0.45rem + env(safe-area-inset-bottom));
+    bottom: calc(0.45rem + env(safe-area-inset-bottom) + var(--mobile-tabbar-lift, 0px));
     border-radius: 16px;
   }
 
@@ -6828,7 +6828,7 @@ select {
   .mobile-tabbar {
     left: 0.45rem;
     right: 0.45rem;
-    bottom: calc(0.45rem + env(safe-area-inset-bottom));
+    bottom: calc(0.45rem + env(safe-area-inset-bottom) + var(--mobile-tabbar-lift, 0px));
     padding: 0.4rem;
     border-color: color-mix(in srgb, var(--accent) 32%, transparent);
     border-radius: 18px;
