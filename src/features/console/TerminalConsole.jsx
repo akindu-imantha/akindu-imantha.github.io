@@ -37,6 +37,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   const [showScrollToTop, setShowScrollToTop] = useState(false);
   const [showMobileTabbar, setShowMobileTabbar] = useState(false);
   const touchStartRef = useRef(null);
+  const mobileTabbarRef = useRef(null);
   const edgeFeedbackTimerRef = useRef(null);
 
   const ActiveTab = tabComponents[activeTab] ?? tabComponents.about;
@@ -86,6 +87,8 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
     const consoleElement = document.getElementById('console');
     if (!consoleElement) return undefined;
     const footerElement = document.querySelector('.site-footer');
+    const terminalElement = consoleElement.querySelector('.interactive-console');
+    if (!footerElement || !terminalElement) return undefined;
 
     let frame = 0;
     let previousScrollY = window.scrollY;
@@ -101,13 +104,19 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
         previousScrollY = currentScrollY;
       }
 
-      const consoleRect = consoleElement.getBoundingClientRect();
-      const footerTop = footerElement?.getBoundingClientRect().top ?? window.innerHeight;
-      const isInsideConsole =
-        consoleRect.top < window.innerHeight &&
-        consoleRect.bottom > 0 &&
-        footerTop >= window.innerHeight;
-      const shouldShow = isInsideConsole && scrollDirection > 0;
+      const terminalBottom = terminalElement.getBoundingClientRect().bottom;
+      const footerTop = footerElement.getBoundingClientRect().top;
+      const tabbarHeight = mobileTabbarRef.current?.getBoundingClientRect().height ?? 0;
+      const gap = footerTop - terminalBottom;
+      const fitsGap = gap >= tabbarHeight;
+      const gapIsOnScreen = terminalBottom >= 0 && footerTop <= window.innerHeight;
+      const shouldShow = fitsGap && gapIsOnScreen && scrollDirection > 0;
+
+      if (fitsGap && mobileTabbarRef.current) {
+        const top = terminalBottom + Math.max(0, (gap - tabbarHeight) / 2);
+        mobileTabbarRef.current.style.top = `${top}px`;
+        mobileTabbarRef.current.style.bottom = 'auto';
+      }
       if (shouldShow !== previousVisibility) {
         previousVisibility = shouldShow;
         setShowMobileTabbar(shouldShow);
@@ -263,6 +272,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
       </motion.div>
       {createPortal(
         <nav
+          ref={mobileTabbarRef}
           className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
           aria-label={data.ui?.mobileNavigationLabel ?? 'Portfolio sections'}
           aria-hidden={!showMobileTabbar}
