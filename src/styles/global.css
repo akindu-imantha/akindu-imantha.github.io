@@ -4200,6 +4200,74 @@ button.portfolio-image-tile {
   }
 }
 
+/* Desktop hero polish: keep the existing portfolio content while giving the
+   introduction and profile card a more deliberate balance on wide screens. */
+@media (min-width: 1101px) {
+  .page-shell {
+    width: min(1500px, calc(100% - clamp(4rem, 9vw, 9rem)));
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.78fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    padding: clamp(2.5rem, 5vh, 4rem) 0;
+  }
+
+  .hero-copy {
+    max-width: 780px;
+  }
+
+  .hero-copy h1 {
+    max-width: 13ch;
+    font-size: clamp(3.5rem, 5.4vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+
+  .hero-copy .intro {
+    max-width: 62ch;
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .profile-card {
+    align-self: center;
+    padding: clamp(1.1rem, 2vw, 1.65rem);
+  }
+
+  .profile-image-container {
+    width: min(100%, 390px);
+    margin-inline: auto;
+  }
+
+  .profile-card-content {
+    margin-top: 1.15rem;
+  }
+
+  .portfolio-image-bar {
+    grid-template-columns: minmax(200px, 0.28fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 0;
+    padding: 0.8rem;
+    border-radius: 18px;
+  }
+
+  .portfolio-image-strip {
+    gap: 0.7rem;
+  }
+
+  .portfolio-image-tile {
+    min-height: 88px;
+    max-height: 112px;
+    border-radius: 12px;
+  }
+
+  .portfolio-image-tile img {
+    min-height: 88px;
+  }
+}
+
 @media (max-width: 640px) {
   html {
     scroll-behavior: smooth;
