@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { creativeProfile, technicalSkills, tools } from '../../../data/portfolioData';
-import { SkillOrb, SkillPill } from '../../skills/skillIcons';
+import { SkillOrb } from '../../skills/skillIcons';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
 
@@ -56,6 +56,14 @@ export default function SkillsTab({ data = {} }) {
               <SkillOrb key={`${tool}-${animationCycle}`} label={tool} index={index} />
             ))}
           </div>
+          <div className="skill-practice-group">
+            <h4>{data.ui?.creativeProfile ?? 'Creative profile'}</h4>
+            <div className="skill-orb-grid skill-orb-grid--creative">
+              {profile.highlights.map((item, index) => (
+                <SkillOrb key={`${item}-${animationCycle}`} label={item} index={index + toolItems.length} />
+              ))}
+            </div>
+          </div>
         </motion.article>
       </motion.div>
 
@@ -67,12 +75,6 @@ export default function SkillsTab({ data = {} }) {
         </div>
 
         <div className="creative-profile-actions">
-          <div className="skill-list">
-            {profile.highlights.map((item) => (
-              <SkillPill key={item} label={item} />
-            ))}
-          </div>
-
           <a
             className="project-link creative-profile-link"
             href={profile.link.href}
