@@ -1,6 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { Home } from 'lucide-react';
 import Hero from '../features/hero/Hero';
 import PortfolioGuide from '../features/guide/PortfolioGuide';
 import ScrollHint from '../features/scroll/ScrollHint';
@@ -33,58 +32,6 @@ function getStoredTheme() {
 
 function PageLoading() {
   return <main className="page-loading" aria-live="polite">Loading...</main>;
-}
-
-function DesktopSidebar({ tabs, activeTab, currentHash, onTabChange, onHome }) {
-  const goHome = () => {
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    onHome();
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  const isHomeActive = !currentHash || currentHash === '#top';
-
-  return (
-    <aside className="desktop-sidebar" aria-label="Portfolio navigation">
-      <a className="desktop-sidebar-brand" href="#top" onClick={goHome}>
-        <span className="desktop-sidebar-mark" aria-hidden="true">AI</span>
-        <span>Akindu<br />Imantha</span>
-      </a>
-      <nav className="desktop-sidebar-nav" aria-label="Portfolio sections">
-        <button
-          type="button"
-          className={`desktop-sidebar-link${isHomeActive ? ' is-active' : ''}`}
-          aria-current={isHomeActive ? 'page' : undefined}
-          onClick={goHome}
-        >
-          <Home size={17} aria-hidden="true" />
-          <span>Home</span>
-        </button>
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              className={`desktop-sidebar-link${isActive ? ' is-active' : ''}`}
-              aria-current={isActive ? 'page' : undefined}
-              onClick={() => {
-                onTabChange(tab.id);
-                requestAnimationFrame(() => document.getElementById('console')?.scrollIntoView({
-                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-                  block: 'start',
-                }));
-              }}
-            >
-              <Icon size={17} aria-hidden="true" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </nav>
-      <div className="desktop-sidebar-footer">Akindu Imantha <span>Portfolio</span></div>
-    </aside>
-  );
 }
 
 const guidePromptCopy = {
@@ -270,7 +217,7 @@ function App() {
   };
 
   const guidePrompt = guidePromptCopy[language] ?? guidePromptCopy.en;
-  const pageShellClass = `page-shell${language === 'si' ? ' page-shell--sinhala' : ''}${!isGradesPage && !isAnalyticsPage && !isGradeAdminPage ? ' page-shell--dashboard' : ''}`;
+  const pageShellClass = `page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -298,13 +245,6 @@ function App() {
         </Suspense>
       ) : (
         <>
-          <DesktopSidebar
-            tabs={content.tabs}
-            activeTab={activeTab}
-            currentHash={currentHash}
-            onTabChange={handleTabChange}
-            onHome={() => setCurrentHash('')}
-          />
           <Hero
             content={content}
             language={language}

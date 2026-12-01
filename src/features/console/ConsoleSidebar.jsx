@@ -1,4 +1,4 @@
-import { ChevronRight, Search } from 'lucide-react';
+import { ChevronRight, Home, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export default function ConsoleSidebar({
@@ -7,6 +7,7 @@ export default function ConsoleSidebar({
   onSearchChange,
   searchQuery,
   tabs,
+  onHome,
   ui = {},
 }) {
   const listRef = useRef(null);
@@ -41,6 +42,10 @@ export default function ConsoleSidebar({
   return (
     <>
       <div className="console-sidebar" data-tour="sidebar">
+        <div className="console-sidebar-brand">
+          <span className="console-sidebar-mark" aria-hidden="true">AI</span>
+          <span>Akindu<br />Imantha</span>
+        </div>
         <div className="search-bar-container" data-tour="search">
           <Search size={16} className="search-icon" />
           <input
@@ -64,6 +69,15 @@ export default function ConsoleSidebar({
 
         <div className="cmd-list-shell">
           <div ref={listRef} className="cmd-list">
+            <button
+              type="button"
+              className="cmd-btn cmd-btn-home"
+              onClick={onHome}
+            >
+              <Home size={16} aria-hidden="true" />
+              <span className="cmd-label">{ui.home ?? 'Home'}</span>
+              <ChevronRight size={14} className="cmd-arrow" aria-hidden="true" />
+            </button>
             {tabs.map((tab) => {
               const Icon = tab.icon;
 
@@ -90,6 +104,7 @@ export default function ConsoleSidebar({
             <ChevronRight size={14} />
           </div>
         </div>
+        <div className="console-sidebar-footer">Akindu Imantha <span>Portfolio</span></div>
       </div>
 
     </>

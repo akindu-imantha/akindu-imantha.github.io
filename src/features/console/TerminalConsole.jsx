@@ -282,6 +282,10 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
             onSearchChange={setSearchQuery}
             searchQuery={searchQuery}
             tabs={data.tabs}
+            onHome={() => window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            })}
             ui={data.ui}
           />
 
