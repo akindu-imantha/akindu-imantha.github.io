@@ -145,7 +145,6 @@ export default function Hero({
   theme = 'dark',
   onLanguageToggle,
   onThemeToggle,
-  litePerformanceMode = false,
   onGuideOpen,
 }) {
   const [isProfileImageLoaded, setIsProfileImageLoaded] = useState(false);
@@ -293,7 +292,7 @@ export default function Hero({
               data={content.githubActivity}
               ui={content.ui}
               className="github-card--hero"
-              litePerformanceMode={litePerformanceMode}
+              language={language}
             />
           </motion.div>
         </div>

@@ -7111,8 +7111,8 @@ select {
   }
 
   .profile-image-container {
-    width: min(100%, 480px);
-    aspect-ratio: 0.94;
+    width: min(100%, 410px);
+    aspect-ratio: 1.04;
     margin: 0 auto;
     overflow: visible;
   }
@@ -7210,4 +7210,71 @@ select {
     width: 60px;
     height: 60px;
   }
+}
+
+.hero-github-panel {
+  max-width: 100%;
+}
+
+.github-calendar-shell {
+  overflow-x: auto;
+  padding-bottom: 0.45rem;
+  scrollbar-width: thin;
+  scrollbar-color: #238636 rgba(255, 255, 255, 0.08);
+  scroll-behavior: auto;
+}
+
+.github-calendar-shell::-webkit-scrollbar {
+  display: block;
+  height: 7px;
+}
+
+.github-calendar-shell::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.github-calendar-shell::-webkit-scrollbar-thumb {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #15803d, #39d353);
+}
+
+.github-calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.github-calendar-controls > div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.github-calendar-controls button {
+  display: grid;
+  width: 34px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--heading-color);
+  cursor: pointer;
+}
+
+.github-calendar-controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent-soft);
+}
+
+[data-theme='light'] .github-calendar-shell {
+  scrollbar-color: #2da44e rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='light'] .github-calendar-shell::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.08);
 }

@@ -1,5 +1,5 @@
-import { Github } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Github } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DEFAULT_API_URL = 'https://akindu-portfolio-api.vercel.app/api/github/contributions';
@@ -109,7 +109,7 @@ function GitHubCalendarSkeleton() {
   );
 }
 
-export default function GitHubContributions({ data = {}, ui = {}, className = '', litePerformanceMode = false }) {
+export default function GitHubContributions({ data = {}, ui = {}, className = '', language = 'en' }) {
   const currentYear = new Date().getFullYear();
   const username = data.username ?? 'akindu-imantha';
   const apiUrl = getApiUrl(data.apiUrl);
@@ -118,15 +118,9 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
   const [status, setStatus] = useState(() => cachedEntry?.calendar ? 'cached' : 'loading');
   const [lastUpdated, setLastUpdated] = useState(() => cachedEntry?.savedAt ?? null);
   const hasInitialCalendar = Boolean(cachedEntry?.calendar);
+  const calendarShellRef = useRef(null);
 
   useEffect(() => {
-    // The calendar is supplementary. On a slow/data-saver connection, avoid
-    // an extra cross-origin request during the first paint.
-    if (litePerformanceMode) {
-      setStatus(hasInitialCalendar ? 'cached' : 'deferred');
-      return undefined;
-    }
-
     if (!apiUrl) {
       setStatus('unconfigured');
       return;
@@ -181,9 +175,18 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
       window.clearTimeout(timeoutId);
       activeController?.abort();
     };
-  }, [apiUrl, currentYear, hasInitialCalendar, litePerformanceMode, username]);
+  }, [apiUrl, currentYear, hasInitialCalendar, username]);
 
   const monthMarkers = useMemo(() => getMonthMarkers(calendar?.weeks), [calendar]);
+  const scrollHint = ui.githubCalendarScrollHint ?? (
+    language === 'si' ? 'සම්පූර්ණ වසර බැලීමට දෙපසට අනුචලනය කරන්න' : 'Scroll sideways to see the full year'
+  );
+  const scrollLeftLabel = ui.githubCalendarScrollLeft ?? (
+    language === 'si' ? 'පෙර සති බලන්න' : 'Scroll contributions left'
+  );
+  const scrollRightLabel = ui.githubCalendarScrollRight ?? (
+    language === 'si' ? 'ඊළඟ සති බලන්න' : 'Scroll contributions right'
+  );
 
   return (
     <article className={['github-card', 'console-card', className].filter(Boolean).join(' ')}>
@@ -212,12 +215,9 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
               {ui.githubCached ?? 'Showing your most recently saved activity while the live update is unavailable.'}
               {lastUpdated ? ` Last updated ${new Date(lastUpdated).toLocaleDateString()}.` : ''}
             </p>
-          ) : litePerformanceMode ? (
-            <p className="github-state">
-              {ui.githubLiteMode ?? 'Calendar loaded in performance mode.'}
-            </p>
           ) : null}
           <div
+            ref={calendarShellRef}
             className="github-calendar-shell"
             role="region"
             tabIndex={0}
@@ -243,12 +243,35 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
               )}
             </div>
           </div>
+          <div className="github-calendar-controls">
+            <span>{scrollHint}</span>
+            <div>
+              <button
+                type="button"
+                aria-label={scrollLeftLabel}
+                onClick={() => calendarShellRef.current?.scrollBy({
+                  left: -Math.max(180, calendarShellRef.current.clientWidth * 0.75),
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                })}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label={scrollRightLabel}
+                onClick={() => calendarShellRef.current?.scrollBy({
+                  left: Math.max(180, calendarShellRef.current.clientWidth * 0.75),
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                })}
+              >
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </>
       ) : (
         <p className="github-state">
-          {status === 'deferred'
-            ? ui.githubLiteMode ?? 'Live activity is paused to keep this page fast on your connection.'
-            : status === 'loading'
+          {status === 'loading'
             ? ui.githubLoading ?? 'Loading latest GitHub activity...'
             : ui.githubUnavailable ?? 'Live GitHub contributions need the backend GitHub API settings to be configured.'}
         </p>

@@ -251,7 +251,6 @@ function App() {
             theme={theme}
             onLanguageToggle={toggleLanguage}
             onThemeToggle={toggleTheme}
-            litePerformanceMode={litePerformanceMode}
             onGuideOpen={() => setIsGuideOpen(true)}
           />
           <TerminalConsole
