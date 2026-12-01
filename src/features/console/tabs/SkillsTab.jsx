@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { creativeProfile, technicalSkills, tools } from '../../../data/portfolioData';
-import { SkillMeter, SkillOrb, SkillPill } from '../../skills/skillIcons';
+import { SkillOrb, SkillPill } from '../../skills/skillIcons';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
 
@@ -42,9 +42,9 @@ export default function SkillsTab({ data = {} }) {
       >
         <motion.article variants={fadeInUp} className="about-card console-card">
           <h3>{data.ui?.programmingTitle ?? 'Programming and web'}</h3>
-          <div className="skill-meter-list">
+          <div className="skill-orb-grid skill-orb-grid--technical">
             {skills.map((skill, index) => (
-              <SkillMeter key={`${skill}-${animationCycle}`} label={skill} index={index} />
+              <SkillOrb key={`${skill}-${animationCycle}`} label={skill} index={index} />
             ))}
           </div>
         </motion.article>

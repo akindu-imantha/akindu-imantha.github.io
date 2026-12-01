@@ -497,8 +497,8 @@ export const projects = [
     statusTone: 'live',
     previewUrl: 'https://github.com/akindu-imantha/Railway-Reservation-System',
     previewImage: './images/projects/railway-reservation-preview.svg',
-    previewAlt: 'Railway Reservation System booking dashboard preview.',
-    previewLabel: 'View source',
+    previewAlt: 'Illustrative route and ticket interface concept for the console-based Railway Reservation System.',
+    previewLabel: 'Interface concept',
     actions: [
       {
         label: 'GitHub repository',
@@ -516,8 +516,8 @@ export const projects = [
     statusText: 'Private project',
     statusTone: 'private',
     previewImage: './images/projects/school-management-preview.svg',
-    previewAlt: 'School Management System dashboard preview.',
-    previewLabel: 'Project preview',
+    previewAlt: 'Illustrative school dashboard concept for attendance and parent updates.',
+    previewLabel: 'Interface concept',
     actions: [
       { label: 'Private build', disabled: true, variant: 'primary' },
       { label: 'Details on request', disabled: true, variant: 'secondary' },

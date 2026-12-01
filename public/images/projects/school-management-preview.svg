@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
-  <title id="title">School Management System dashboard preview</title><desc id="desc">A blue school administration dashboard with attendance, students, and notices.</desc>
+  <title id="title">School Management System interface concept</title><desc id="desc">An illustrative school administration interface concept for attendance, students, and parent updates.</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
   <rect width="1200" height="675" fill="url(#bg)"/><circle cx="1090" cy="45" r="220" fill="#60a5fa" opacity=".2"/><rect x="55" y="45" width="1090" height="584" rx="24" fill="white" stroke="#bfdbfe"/>
   <rect x="55" y="45" width="258" height="584" rx="24" fill="url(#blue)"/><text x="91" y="100" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white">SCHOOLHUB</text><text x="91" y="128" font-family="Arial, sans-serif" font-size="13" fill="#dbeafe">Management portal</text>

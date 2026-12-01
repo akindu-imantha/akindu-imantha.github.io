@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, Github, Globe2, HelpCircle, Mail, MapPin, Moon, Phone, Sun, Terminal, X } from 'lucide-react';
+import { BarChart3, Code2, Github, Globe2, HelpCircle, Mail, MapPin, Moon, Phone, Sun, Terminal, X } from 'lucide-react';
 import { focusAreas, heroData } from '../../data/portfolioData';
 import { trackEvent } from '../../utils/analytics';
 import GitHubContributions from './GitHubContributions';
@@ -303,6 +303,7 @@ export default function Hero({
             className={`profile-image-container${isProfileImageLoaded ? ' is-loaded' : ''}`}
             style={{ '--profile-reflection-image': `url(${hero.profileImage})` }}
           >
+            <div className="profile-art-backdrop" aria-hidden="true"></div>
             <img
               src={hero.profileImage}
               alt={hero.profileImageAlt}
@@ -316,6 +317,8 @@ export default function Hero({
             />
             <div className="profile-dots"></div>
             <div className="profile-glow"></div>
+            <div className="profile-code-badge" aria-hidden="true"><Code2 size={30} strokeWidth={2.4} /></div>
+            <p className="profile-build-note">Let’s build<br />something useful.</p>
           </div>
           <div className="profile-card-content">
             <div className="card-label">{hero.profileLabel}</div>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
-  <title id="title">Railway Reservation System dashboard preview</title>
-  <desc id="description">A dark railway reservation dashboard with a train route, booking details, and confirmed ticket status.</desc>
+  <title id="title">Railway Reservation System interface concept</title>
+  <desc id="description">An illustrative railway route and ticket interface concept for the console-based reservation system.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop stop-color="#081427"/>

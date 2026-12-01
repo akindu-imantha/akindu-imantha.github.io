@@ -30,6 +30,37 @@ export default function ProjectCard({
 
   return (
     <Component className={className} {...rest}>
+      {project.previewImage ? (
+        previewHref ? (
+          <a
+            className="project-preview"
+            href={previewHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${project.title} project preview`}
+            onClick={() => trackEvent('project_preview_click', { label: project.title })}
+          >
+            <img
+              src={project.previewImage}
+              alt={project.previewAlt ?? `${project.title} preview`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="project-preview-badge">{project.previewLabel ?? 'Watch Demo'}</span>
+          </a>
+        ) : (
+          <div className="project-preview project-preview--static">
+            <img
+              src={project.previewImage}
+              alt={project.previewAlt ?? `${project.title} preview`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="project-preview-badge">{project.previewLabel ?? 'Project preview'}</span>
+          </div>
+        )
+      ) : null}
+
       <div className="project-card-header">
         <div>
           {project.category ? <p className="project-kicker">{project.category}</p> : null}
@@ -54,37 +85,6 @@ export default function ProjectCard({
           {isExpanded ? 'Show less' : 'Read more'}
         </button>
       </div>
-
-      {project.previewImage ? (
-        previewHref ? (
-          <a
-            className="project-preview"
-            href={previewHref}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} demo preview`}
-            onClick={() => trackEvent('project_preview_click', { label: project.title })}
-          >
-            <img
-              src={project.previewImage}
-              alt={project.previewAlt ?? `${project.title} preview`}
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="project-preview-badge">{project.previewLabel ?? 'Watch Demo'}</span>
-          </a>
-        ) : (
-          <div className="project-preview project-preview--static">
-            <img
-              src={project.previewImage}
-              alt={project.previewAlt ?? `${project.title} preview`}
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="project-preview-badge">{project.previewLabel ?? 'Project preview'}</span>
-          </div>
-        )
-      ) : null}
 
       {actions.length > 0 ? (
         <div className="project-actions">

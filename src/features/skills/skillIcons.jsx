@@ -41,73 +41,51 @@ const skillIconMap = {
   'Visual presentation': FileImage,
 };
 
-const skillLevelMap = {
-  React: 62,
-  JavaScript: 72,
-  HTML: 96,
-  CSS: 72,
-  'C#': 72,
-  Java: 72,
-  Python: 48,
-  'C++': 24,
-  Laravel: 54,
-  PHP: 72,
-  MySQL: 84,
-  'MS Office': 86,
-  'Adobe Photoshop': 96,
-  'Adobe Illustrator': 78,
-  'Adobe Premiere Pro': 56,
-  'Visual Studio': 74,
-  GitHub: 64,
+const skillColorMap = {
+  React: '#61dafb',
+  JavaScript: '#f7df1e',
+  HTML: '#e34f26',
+  CSS: '#1572b6',
+  'C#': '#9b4f96',
+  Java: '#f89820',
+  Python: '#3776ab',
+  'C++': '#00599c',
+  Laravel: '#ff2d20',
+  PHP: '#777bb4',
+  MySQL: '#4479a1',
+  'MS Office': '#d83b01',
+  'Adobe Photoshop': '#31a8ff',
+  'Adobe Illustrator': '#ff9a00',
+  'Adobe Premiere Pro': '#9999ff',
+  'Visual Studio': '#9b4f96',
+  GitHub: '#f4f4f5',
+  'Behance portfolio': '#1769ff',
+  'Design-focused work': '#c084fc',
+  'Visual presentation': '#38bdf8',
 };
 
 export function SkillPill({ label }) {
   const Icon = skillIconMap[label];
 
   return (
-    <span className="skill-pill">
+    <span className="skill-pill" style={{ '--skill-color': skillColorMap[label] ?? '#a78bfa' }}>
       {Icon && <Icon size={16} aria-hidden="true" />}
       <span>{label}</span>
     </span>
   );
 }
 
-export function SkillMeter({ label, index = 0 }) {
-  const Icon = skillIconMap[label];
-  const level = skillLevelMap[label] ?? 50;
-
-  return (
-    <div
-      className="skill-meter"
-      style={{ '--skill-level': `${level}%`, '--skill-delay': `${index * 55}ms` }}
-    >
-      <div className="skill-meter-label">
-        <span className="skill-meter-name">
-          {Icon && <Icon size={16} aria-hidden="true" />}
-          <span>{label}</span>
-        </span>
-        <span className="skill-meter-value">{level}%</span>
-      </div>
-      <div className="skill-meter-track" aria-hidden="true">
-        <span className="skill-meter-fill"></span>
-      </div>
-    </div>
-  );
-}
-
 export function SkillOrb({ label, index = 0 }) {
   const Icon = skillIconMap[label];
-  const level = skillLevelMap[label] ?? 50;
 
   return (
     <div
       className="skill-orb"
-      style={{ '--skill-level': `${level * 3.6}deg`, '--skill-delay': `${index * 70}ms` }}
+      style={{ '--skill-color': skillColorMap[label] ?? '#a78bfa', '--skill-delay': `${index * 55}ms` }}
     >
       <div className="skill-orb-ring">
         <div className="skill-orb-core">
-          {Icon && <Icon size={20} aria-hidden="true" />}
-          <strong>{level}%</strong>
+          {Icon ? <Icon size={25} strokeWidth={2.2} aria-hidden="true" /> : <span aria-hidden="true">{label.slice(0, 2)}</span>}
         </div>
       </div>
       <span>{label}</span>
