@@ -1,4 +1,4 @@
-import { ChevronRight, Home, Search } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export default function ConsoleSidebar({
@@ -7,7 +7,6 @@ export default function ConsoleSidebar({
   onSearchChange,
   searchQuery,
   tabs,
-  onHome,
   ui = {},
 }) {
   const listRef = useRef(null);
@@ -69,15 +68,6 @@ export default function ConsoleSidebar({
 
         <div className="cmd-list-shell">
           <div ref={listRef} className="cmd-list">
-            <button
-              type="button"
-              className="cmd-btn cmd-btn-home"
-              onClick={onHome}
-            >
-              <Home size={16} aria-hidden="true" />
-              <span className="cmd-label">{ui.home ?? 'Home'}</span>
-              <ChevronRight size={14} className="cmd-arrow" aria-hidden="true" />
-            </button>
             {tabs.map((tab) => {
               const Icon = tab.icon;
 

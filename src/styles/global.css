@@ -7029,8 +7029,7 @@ select {
 
 @media (max-width: 900px) {
   .console-sidebar-brand,
-  .console-sidebar-footer,
-  .cmd-btn-home {
+  .console-sidebar-footer {
     display: none;
   }
 }
@@ -7052,26 +7051,36 @@ select {
 }
 
 .skill-orb-ring {
-  width: 68px;
-  height: 68px;
-  padding: 3px;
-  background: var(--skill-color);
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--skill-color) 24%, transparent);
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--skill-color) 24%, var(--border));
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--skill-color) 9%, var(--surface));
+  box-shadow: none;
+  animation: none;
 }
 
 .skill-orb-core {
   width: 100%;
   height: 100%;
   color: var(--skill-color);
-  background: #0b1020;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
 }
 
 .skill-orb-core svg {
-  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--skill-color) 38%, transparent));
+  filter: none;
 }
 
 [data-theme='light'] .skill-orb-core {
-  background: #fff;
+  background: transparent;
+}
+
+.skill-orb:hover .skill-orb-ring {
+  border-color: color-mix(in srgb, var(--skill-color) 46%, var(--border));
+  background: color-mix(in srgb, var(--skill-color) 14%, var(--surface));
 }
 
 .skill-orb > span {
@@ -7207,8 +7216,9 @@ select {
   }
 
   .skill-orb-ring {
-    width: 60px;
-    height: 60px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
   }
 }
 
