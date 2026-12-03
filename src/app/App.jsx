@@ -76,7 +76,7 @@ function App() {
     document.documentElement.dataset.performance = enabled ? 'lite' : 'full';
     return enabled;
   });
-  const [showIntro, setShowIntro] = useState(shouldShowIntro);
+  const [showIntro, setShowIntro] = useState(() => shouldShowIntro() && !litePerformanceMode);
   const [currentHash, setCurrentHash] = useState(() => window.location.hash);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [showGuidePrompt, setShowGuidePrompt] = useState(
