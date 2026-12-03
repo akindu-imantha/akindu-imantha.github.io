@@ -21,13 +21,11 @@ export function shouldUseLitePerformanceMode() {
     connection?.saveData
       || ['slow-2g', '2g'].includes(connection?.effectiveType),
   );
-  const isTouchFirst = window.matchMedia?.('(pointer: coarse)').matches ?? false;
-  const isCompactViewport = window.matchMedia?.('(max-width: 900px)').matches ?? false;
   const hasLimitedMemory = Number.isFinite(navigator.deviceMemory) && navigator.deviceMemory <= 4;
   const hasLimitedCpu = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency <= 4;
 
-  // Keep touch and compact layouts responsive by avoiding continuous blur,
-  // shadow, and live activity refresh work on the devices that need it most.
+  // Use lite effects only when the browser reports a constrained device or
+  // connection. Screen size and touch input alone do not imply low performance.
   return Boolean(
     hasReducedMotion
       || isSlowConnection

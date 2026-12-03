@@ -5467,14 +5467,6 @@ button.portfolio-image-tile {
   animation: none;
 }
 
-[data-performance='lite'] .ai-intro *,
-[data-performance='lite'] .ai-intro *::before,
-[data-performance='lite'] .ai-intro *::after {
-  animation-duration: 1.8s !important;
-  animation-delay: 0s !important;
-  transition-duration: 120ms !important;
-}
-
 [data-performance='lite'] .profile-card:hover .profile-image,
 [data-performance='lite'] .hero-card:hover,
 [data-performance='lite'] .about-card:hover,
