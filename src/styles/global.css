@@ -6325,12 +6325,12 @@ select {
 
   .nav-toggle,
   .nav-icon-link {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
   }
 
   .nav-language-switch {
-    min-height: 32px;
+    min-height: 44px;
     gap: 0.12rem;
     padding: 0.16rem;
   }
@@ -6341,7 +6341,7 @@ select {
 
   .nav-language-option {
     min-width: 1.72rem;
-    min-height: 26px;
+    min-height: 38px;
     padding-inline: 0.25rem;
     font-size: 0.64rem;
   }
@@ -6656,12 +6656,28 @@ select {
   }
 
   .brand {
-    max-width: 7.2rem;
-    font-size: 0.7rem;
+    max-width: 5.8rem;
+    font-size: 0.66rem;
   }
 
   .nav-terminal-link {
     display: none;
+  }
+
+  .nav-links {
+    gap: 0.08rem;
+  }
+
+  .nav-toggle,
+  .nav-icon-link {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-language-option {
+    min-width: 1.55rem;
+    padding-inline: 0.15rem;
+    font-size: 0.6rem;
   }
 
   .hero-copy h1 {
@@ -6677,7 +6693,7 @@ select {
   }
 
   .mobile-tabbar-btn {
-    min-height: 44px;
+    min-height: 48px;
     padding-inline: 0.1rem;
     font-size: 0.56rem;
   }

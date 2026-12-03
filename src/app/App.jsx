@@ -25,8 +25,24 @@ function shouldShowIntro() {
   }
 }
 
+function readLocalStorage(key, fallback = null) {
+  try {
+    return window.localStorage.getItem(key) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocalStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // The app remains usable when browser storage is unavailable.
+  }
+}
+
 function getStoredTheme() {
-  const storedTheme = localStorage.getItem('portfolio-theme');
+  const storedTheme = readLocalStorage('portfolio-theme');
   return storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
 }
 
@@ -50,7 +66,7 @@ const guidePromptCopy = {
 };
 
 function App() {
-  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language') ?? 'en');
+  const [language, setLanguage] = useState(() => readLocalStorage('portfolio-language', 'en'));
   const [theme, setTheme] = useState(getStoredTheme);
   const [litePerformanceMode] = useState(() => {
     const enabled = shouldUseLitePerformanceMode();
@@ -64,7 +80,7 @@ function App() {
   const [currentHash, setCurrentHash] = useState(() => window.location.hash);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [showGuidePrompt, setShowGuidePrompt] = useState(
-    () => localStorage.getItem('portfolio-guide-seen') !== 'true',
+    () => readLocalStorage('portfolio-guide-seen') !== 'true',
   );
   const getTabFromHash = (hash = window.location.hash) => {
     const tabId = hash.replace(/^#/, '');
@@ -126,7 +142,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('portfolio-theme', theme);
+    writeLocalStorage('portfolio-theme', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -138,7 +154,7 @@ function App() {
     document.title = language === 'si'
       ? 'අකිඳු ඉමන්ත | Software Engineer & Web Developer'
       : 'Akindu Imantha | Software Engineer & Web Developer';
-    localStorage.setItem('portfolio-language', language);
+    writeLocalStorage('portfolio-language', language);
   }, [language]);
 
   useEffect(() => {
@@ -191,7 +207,7 @@ function App() {
   };
 
   const closeGuide = () => {
-    localStorage.setItem('portfolio-guide-seen', 'true');
+    writeLocalStorage('portfolio-guide-seen', 'true');
     setIsGuideOpen(false);
     setShowGuidePrompt(false);
   };
@@ -202,7 +218,7 @@ function App() {
   };
 
   const dismissGuidePrompt = () => {
-    localStorage.setItem('portfolio-guide-seen', 'true');
+    writeLocalStorage('portfolio-guide-seen', 'true');
     setShowGuidePrompt(false);
   };
 

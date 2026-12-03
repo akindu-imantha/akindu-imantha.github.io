@@ -4,7 +4,13 @@ export function shouldUseLitePerformanceMode() {
   }
 
   const params = new URLSearchParams(window.location.search);
-  const forcedMode = params.get('performance') ?? localStorage.getItem('portfolio-performance');
+  let storedMode = null;
+  try {
+    storedMode = window.localStorage.getItem('portfolio-performance');
+  } catch {
+    // Performance detection still works without persistent browser storage.
+  }
+  const forcedMode = params.get('performance') ?? storedMode;
 
   if (forcedMode === 'full') return false;
   if (forcedMode === 'lite') return true;

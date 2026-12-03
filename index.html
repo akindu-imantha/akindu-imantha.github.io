@@ -74,7 +74,12 @@
   <body>
     <script>
       (() => {
-        const storedTheme = localStorage.getItem('portfolio-theme');
+        let storedTheme = null;
+        try {
+          storedTheme = localStorage.getItem('portfolio-theme');
+        } catch {
+          // Use the default theme when browser storage is unavailable.
+        }
         document.documentElement.dataset.theme =
           storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
       })();
