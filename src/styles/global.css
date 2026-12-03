@@ -5425,11 +5425,14 @@ button.portfolio-image-tile {
 
 [data-performance='lite'] body::before,
 [data-performance='lite'] body::after {
-  display: none;
+  animation: none;
+  filter: none;
+  opacity: 0.16;
 }
 
 [data-performance='lite'] .profile-dots {
-  display: none;
+  animation: none;
+  opacity: 0.2;
 }
 
 [data-performance='lite'] .topbar,
@@ -5451,7 +5454,8 @@ button.portfolio-image-tile {
 
 [data-performance='lite'] .scanlines,
 [data-performance='lite'] .profile-glow {
-  display: none;
+  animation: none;
+  opacity: 0.15;
 }
 
 /* Keep the short entrance motion on slow links, but stop effects which need
@@ -5461,6 +5465,14 @@ button.portfolio-image-tile {
 [data-performance='lite'] .scroll-hint svg,
 [data-performance='lite'] .guide-target {
   animation: none;
+}
+
+[data-performance='lite'] .ai-intro *,
+[data-performance='lite'] .ai-intro *::before,
+[data-performance='lite'] .ai-intro *::after {
+  animation-duration: 1.8s !important;
+  animation-delay: 0s !important;
+  transition-duration: 120ms !important;
 }
 
 [data-performance='lite'] .profile-card:hover .profile-image,

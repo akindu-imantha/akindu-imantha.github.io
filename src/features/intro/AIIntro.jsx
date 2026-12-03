@@ -60,6 +60,7 @@ function IntroArtwork({ litePerformanceMode }) {
 export default function AIIntro({ onComplete, litePerformanceMode = false, language = 'en' }) {
   const isSinhala = language === 'si';
   const displayName = isSinhala ? 'අකිඳු ඉමන්ත' : 'Akindu Imantha';
+  const introDuration = litePerformanceMode ? 1800 : INTRO_DURATION;
 
   useEffect(() => {
     const skipOnEscape = (event) => { if (event.key === 'Escape') onComplete(); };
@@ -70,7 +71,7 @@ export default function AIIntro({ onComplete, litePerformanceMode = false, langu
   return (
     <motion.section
       className={`ai-intro${litePerformanceMode ? ' ai-intro--lite' : ''}`}
-      style={{ '--ai-intro-duration': `${INTRO_DURATION}ms` }}
+      style={{ '--ai-intro-duration': `${introDuration}ms` }}
       role="dialog"
       aria-modal="true"
       aria-label={`${displayName} portfolio introduction`}
