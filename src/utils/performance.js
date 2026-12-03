@@ -29,8 +29,6 @@ export function shouldUseLitePerformanceMode() {
   return Boolean(
     hasReducedMotion
       || isSlowConnection
-      || isTouchFirst
-      || isCompactViewport
       || hasLimitedMemory
       || hasLimitedCpu,
   );
