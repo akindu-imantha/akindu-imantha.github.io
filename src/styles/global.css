@@ -7311,7 +7311,84 @@ select {
 }
 
 .skill-orb-grid--creative {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+
+/* Skills use restrained logo cards so the brand marks support the labels. */
+.skill-orb-grid {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.skill-orb {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-items: initial;
+  gap: 0.7rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--heading-color);
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 650;
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.skill-orb:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.skill-orb-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surface-strong) 82%, transparent);
+  color: var(--accent-soft);
+}
+
+.skill-brand-icon {
+  display: block;
+  fill: currentColor;
+}
+
+.skill-brand-monogram {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.skill-orb > span:last-child {
+  max-width: none;
+  min-width: 0;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.skill-pill .skill-brand-icon {
+  color: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-orb,
+  .skill-orb:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 @media (min-width: 901px) {

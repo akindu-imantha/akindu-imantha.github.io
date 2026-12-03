@@ -1,13 +1,11 @@
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
-import { useCallback, useState } from 'react';
 import { creativeProfile, technicalSkills, tools } from '../../../data/portfolioData';
-import { SkillOrb } from '../../skills/skillIcons';
+import { SkillItem } from '../../skills/skillIcons';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
 
 export default function SkillsTab({ data = {} }) {
-  const [animationCycle, setAnimationCycle] = useState(0);
   const skills = data.technicalSkills ?? technicalSkills;
   const toolItems = data.tools ?? tools;
   const profile = data.creativeProfile ?? creativeProfile;
@@ -16,10 +14,6 @@ export default function SkillsTab({ data = {} }) {
     title: 'Technical capabilities',
     text: 'This section focuses on the technical skills, tools, and software I use across development and creative work.',
   };
-  const restartSkillAnimation = useCallback(() => {
-    setAnimationCycle((cycle) => cycle + 1);
-  }, []);
-
   return (
     <motion.div
       key="skills"
@@ -37,14 +31,12 @@ export default function SkillsTab({ data = {} }) {
 
       <motion.div
         className="skills-layout"
-        onViewportEnter={restartSkillAnimation}
-        viewport={{ amount: 0.35, once: true }}
       >
         <motion.article variants={fadeInUp} className="about-card console-card">
           <h3>{data.ui?.programmingTitle ?? 'Programming and web'}</h3>
           <div className="skill-orb-grid skill-orb-grid--technical">
-            {skills.map((skill, index) => (
-              <SkillOrb key={`${skill}-${animationCycle}`} label={skill} index={index} />
+            {skills.map((skill) => (
+              <SkillItem key={skill} label={skill} />
             ))}
           </div>
         </motion.article>
@@ -52,15 +44,15 @@ export default function SkillsTab({ data = {} }) {
         <motion.article variants={fadeInUp} className="about-card console-card">
           <h3>{data.ui?.toolsTitle ?? 'Tools and creative software'}</h3>
           <div className="skill-orb-grid">
-            {toolItems.map((tool, index) => (
-              <SkillOrb key={`${tool}-${animationCycle}`} label={tool} index={index} />
+            {toolItems.map((tool) => (
+              <SkillItem key={tool} label={tool} />
             ))}
           </div>
           <div className="skill-practice-group">
             <h4>{data.ui?.creativeProfile ?? 'Creative profile'}</h4>
             <div className="skill-orb-grid skill-orb-grid--creative">
-              {profile.highlights.map((item, index) => (
-                <SkillOrb key={`${item}-${animationCycle}`} label={item} index={index + toolItems.length} />
+              {profile.highlights.map((item) => (
+                <SkillItem key={item} label={item} />
               ))}
             </div>
           </div>
