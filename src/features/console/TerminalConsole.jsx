@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 import {
   certifications,
@@ -30,6 +29,10 @@ function ConsoleLoading() {
   return <div className="console-loading" aria-live="polite">Loading...</div>;
 }
 
+function isAtPageBottom() {
+  return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+}
+
 export default function TerminalConsole({ content = portfolioContent.en, activeTab = 'about', onTabChange }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [showSwipeHint, setShowSwipeHint] = useState(true);
@@ -37,7 +40,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   const [showScrollToTop, setShowScrollToTop] = useState(false);
   const [showMobileTabbar, setShowMobileTabbar] = useState(false);
   const touchStartRef = useRef(null);
-  const mobileTabbarRef = useRef(null);
+  const consoleRef = useRef(null);
   const bottomTabAdvanceLockRef = useRef(false);
   const bottomTabAdvanceTimerRef = useRef(0);
   const edgeFeedbackTimerRef = useRef(null);
@@ -62,72 +65,33 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   const activeTabIndex = Math.max(0, data.tabs.findIndex((tab) => tab.id === activeTab));
 
   useEffect(() => {
+    const consoleElement = consoleRef.current;
     let frame = 0;
-    let previousVisibility = false;
-    const updateScrollToTopVisibility = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const consoleElement = document.getElementById('console');
-        const shouldShow = Boolean(consoleElement && consoleElement.getBoundingClientRect().top < -180);
-        if (shouldShow !== previousVisibility) {
-          previousVisibility = shouldShow;
-          setShowScrollToTop(shouldShow);
-        }
-      });
-    };
+    let previousTop = consoleElement.getBoundingClientRect().top;
+    let scrollingDown = false;
 
-    updateScrollToTopVisibility();
-    window.addEventListener('scroll', updateScrollToTopVisibility, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateScrollToTopVisibility);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  useEffect(() => {
-    const consoleElement = document.getElementById('console');
-    if (!consoleElement) return undefined;
-    const footerElement = document.querySelector('.site-footer');
-    const terminalElement = consoleElement.querySelector('.interactive-console');
-    if (!footerElement || !terminalElement) return undefined;
-
-    let frame = 0;
-    let previousScrollY = window.scrollY;
-    let scrollDirection = 0;
-    let previousVisibility = false;
-
-    const updateMobileTabbar = () => {
+    const updateControls = () => {
       frame = 0;
-      const currentScrollY = window.scrollY;
-      const scrollDelta = currentScrollY - previousScrollY;
-      if (Math.abs(scrollDelta) > 4) {
-        scrollDirection = Math.sign(scrollDelta);
-        previousScrollY = currentScrollY;
+      // Scroll anchoring can change scrollY without moving the console on screen.
+      const { top, bottom } = consoleElement.getBoundingClientRect();
+      if (Math.abs(top - previousTop) > 4) {
+        scrollingDown = top < previousTop;
+        previousTop = top;
       }
 
-      const terminalRect = terminalElement.getBoundingClientRect();
-      const footerTop = footerElement?.getBoundingClientRect().top ?? window.innerHeight;
-      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
-      // Hold the bar at the screen bottom until the footer enters, then lift it
-      // into the space above the footer so it never covers the footer content.
-      const footerLift = Math.max(0, viewportHeight - footerTop);
-      mobileTabbarRef.current?.style.setProperty('--mobile-tabbar-lift', `${footerLift}px`);
-      const isInsideTerminal = terminalRect.top < window.innerHeight && terminalRect.bottom > 0;
-      const shouldShow = isInsideTerminal && scrollDirection > 0;
-      if (shouldShow !== previousVisibility) {
-        previousVisibility = shouldShow;
-        setShowMobileTabbar(shouldShow);
-      }
+      const inView = top < window.innerHeight && bottom > 0;
+      setShowScrollToTop(top < -180 && bottom > 0);
+      // Keep the tabs available when iOS bounces back at the bottom.
+      setShowMobileTabbar(inView && (scrollingDown || isAtPageBottom()));
     };
 
     const scheduleUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateMobileTabbar);
+      if (!frame) frame = window.requestAnimationFrame(updateControls);
     };
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
-    updateMobileTabbar();
+    updateControls();
 
     return () => {
       window.removeEventListener('scroll', scheduleUpdate);
@@ -148,9 +112,8 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   };
 
   const scrollCurrentTabToTop = () => {
-    const consoleElement = document.getElementById('console');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    consoleElement?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    consoleRef.current?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   const selectTab = (tabId) => {
@@ -161,11 +124,6 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
 
   useEffect(() => {
     let touchStartY = null;
-
-    const isAtPageBottom = () => {
-      const documentHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-      return window.scrollY + window.innerHeight >= documentHeight - 3;
-    };
 
     const advanceTab = () => {
       const currentIndex = data.tabs.findIndex((tab) => tab.id === activeTab);
@@ -188,7 +146,8 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
     };
 
     const handleTouchStart = (event) => {
-      touchStartY = event.touches.length === 1 ? event.touches[0].clientY : null;
+      // Let the swipe that reaches the footer finish before advancing tabs.
+      touchStartY = event.touches.length === 1 && isAtPageBottom() ? event.touches[0].clientY : null;
     };
 
     const handleTouchMove = (event) => {
@@ -255,7 +214,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   };
 
   return (
-    <main id="console" className="console-wrapper">
+    <main id="console" ref={consoleRef} className="console-wrapper">
       <motion.div
         className="interactive-console" data-tour="terminal"
         variants={terminalScale}
@@ -319,9 +278,17 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
         </div>
 
       </motion.div>
-      {createPortal(
+      <div className="mobile-console-controls">
+        <button
+          type="button"
+          className={`mobile-scroll-to-top ${showScrollToTop ? 'is-visible' : ''}`}
+          onClick={scrollCurrentTabToTop}
+          aria-label={data.ui?.scrollToTopLabel ?? 'Scroll to the top of this section'}
+          disabled={!showScrollToTop}
+        >
+          <ChevronUp size={20} aria-hidden="true" />
+        </button>
         <nav
-          ref={mobileTabbarRef}
           className={`mobile-tabbar ${showMobileTabbar ? 'is-visible' : ''}`}
           aria-label={data.ui?.mobileNavigationLabel ?? 'Portfolio sections'}
           aria-hidden={!showMobileTabbar}
@@ -347,17 +314,8 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
               );
             })}
           </div>
-        </nav>,
-        document.body,
-      )}
-      <button
-        type="button"
-        className={`mobile-scroll-to-top ${showScrollToTop ? 'is-visible' : ''}`}
-        onClick={scrollCurrentTabToTop}
-        aria-label={data.ui?.scrollToTopLabel ?? 'Scroll to the top of this section'}
-      >
-        <ChevronUp size={20} aria-hidden="true" />
-      </button>
+        </nav>
+      </div>
     </main>
   );
 }
