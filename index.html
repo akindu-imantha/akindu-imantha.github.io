@@ -85,17 +85,13 @@
     <script>
       (() => {
         let storedTheme = null;
-        let storedMotion = null;
         try {
           storedTheme = localStorage.getItem('portfolio-theme');
-          storedMotion = localStorage.getItem('portfolio-animations');
         } catch {
           // Use the default theme when browser storage is unavailable.
         }
         document.documentElement.dataset.theme =
           storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
-        document.documentElement.dataset.motion =
-          storedMotion === 'off' ? 'off' : 'on';
       })();
     </script>
     <div id="root"></div>

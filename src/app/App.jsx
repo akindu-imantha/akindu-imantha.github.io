@@ -18,7 +18,6 @@ const INTRO_SESSION_KEY = 'portfolio-intro-played';
 
 function shouldShowIntro() {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
-  if (readLocalStorage('portfolio-animations') === 'off') return false;
   try {
     return window.sessionStorage.getItem(INTRO_SESSION_KEY) !== 'true';
   } catch {
@@ -45,10 +44,6 @@ function writeLocalStorage(key, value) {
 function getStoredTheme() {
   const storedTheme = readLocalStorage('portfolio-theme');
   return storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
-}
-
-function getStoredAnimations() {
-  return readLocalStorage('portfolio-animations') !== 'off';
 }
 
 function PageLoading() {
@@ -95,7 +90,6 @@ const repairedGuidePromptCopy = {
 function App() {
   const [language, setLanguage] = useState(() => readLocalStorage('portfolio-language', 'en'));
   const [theme, setTheme] = useState(getStoredTheme);
-  const [animationsEnabled, setAnimationsEnabled] = useState(getStoredAnimations);
   const [litePerformanceMode] = useState(() => {
     const enabled = shouldUseLitePerformanceMode();
 
@@ -176,11 +170,6 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.performance = litePerformanceMode ? 'lite' : 'full';
   }, [litePerformanceMode]);
-
-  useEffect(() => {
-    document.documentElement.dataset.motion = animationsEnabled ? 'on' : 'off';
-    writeLocalStorage('portfolio-animations', animationsEnabled ? 'on' : 'off');
-  }, [animationsEnabled]);
 
   useEffect(() => {
     document.documentElement.lang = language === 'si' ? 'si' : 'en';
@@ -275,7 +264,7 @@ function App() {
   const pageShellClass = `page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`;
 
   return (
-    <MotionConfig reducedMotion={animationsEnabled ? 'user' : 'always'}>
+    <MotionConfig reducedMotion="user">
     <div id="top" className={pageShellClass}>
       <AnimatePresence>
         {showIntro ? (
@@ -304,10 +293,8 @@ function App() {
             content={content}
             language={language}
             theme={theme}
-            animationsEnabled={animationsEnabled}
             onLanguageToggle={toggleLanguage}
             onThemeToggle={toggleTheme}
-            onAnimationsToggle={() => setAnimationsEnabled((enabled) => !enabled)}
             onGuideOpen={() => setIsGuideOpen(true)}
           />
           <TerminalConsole

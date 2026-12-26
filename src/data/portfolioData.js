@@ -735,9 +735,6 @@ const englishContent = {
     terminal: 'Terminal',
     languageToggleLabel: 'Switch to Sinhala',
     themeToggleLabel: 'Toggle light and dark mode',
-    motionToggleLabel: 'Toggle interface animations',
-    motionOn: 'Motion',
-    motionOff: 'Still',
     caseStudyLabel: 'View case study',
     caseStudyClose: 'Close case study',
     keyFeatures: 'Key features',
@@ -881,13 +878,6 @@ sinhalaContent.heroData = {
     label: '\u0DC3\u0DB8\u0DCA\u0DB6\u0DB1\u0DCA\u0DB0 \u0DC0\u0DB1\u0DCA\u0DB1',
   },
   availabilityLabel: '\u0DC3\u0DD3\u0DB8\u0DD2\u0DAD \u0DC3\u0DA2\u0DD3\u0DC0\u0DD2\u0D9A\u0DBB\u0DAB \u0D85\u0DC0\u0DC1\u0DCA\u200D\u0DBA\u0DBA\u0DCA\u200D\u0DBA',
-};
-
-sinhalaContent.ui = {
-  ...sinhalaContent.ui,
-  motionToggleLabel: 'Toggle interface animations',
-  motionOn: 'Motion',
-  motionOff: 'Still',
 };
 
 export const portfolioContent = {

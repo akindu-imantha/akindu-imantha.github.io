@@ -7480,10 +7480,6 @@ select {
   color: #166534;
 }
 
-.motion-toggle {
-  min-width: 0;
-}
-
 .project-tech-list,
 .case-study-tech-list {
   display: flex;
@@ -7688,15 +7684,6 @@ select {
   content: '';
 }
 
-[data-motion='off'] *,
-[data-motion='off'] *::before,
-[data-motion='off'] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  scroll-behavior: auto !important;
-  transition-duration: 0.01ms !important;
-}
-
 @media (max-width: 720px) {
   .topbar {
     align-items: flex-start;
@@ -7715,10 +7702,6 @@ select {
 
   .nav-toggle--icon {
     flex: 0 0 auto;
-  }
-
-  .motion-toggle span {
-    display: none;
   }
 
   .case-study-detail-grid {
