@@ -133,6 +133,10 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
 
     url.searchParams.set('username', username);
     url.searchParams.set('year', String(currentYear));
+    // Keep cached CORS headers for local previews separate from the live site.
+    if (url.origin !== window.location.origin) {
+      url.searchParams.set('origin', window.location.origin);
+    }
 
     let disposed = false;
     let activeController = null;

@@ -1,6 +1,7 @@
 const contributionCache = new Map();
 
 function setCorsHeaders(request, response) {
+  response.setHeader('Vary', 'Origin');
   const allowedOrigins = [
     'http://localhost:5173',
     'https://akindu-imantha.github.io',
