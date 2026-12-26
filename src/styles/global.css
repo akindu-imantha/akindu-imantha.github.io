@@ -6833,6 +6833,7 @@ select {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
+    padding-bottom: 0.45rem;
   }
 
   .featured-project-grid {
@@ -6841,7 +6842,7 @@ select {
     display: flex;
     gap: 0.85rem;
     overflow-x: auto;
-    padding: 0.1rem 0.9rem 0.55rem;
+    padding: 0.1rem 0.9rem;
     margin-inline: -0.9rem;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -6866,15 +6867,12 @@ select {
 
   .project-gallery-arrow {
     grid-area: 1 / 1;
-    place-self: start end;
-    position: sticky;
-    top: min(25vh, 9rem);
+    place-self: center end;
     z-index: 2;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    margin-block: clamp(3rem, 16vw, 5.5rem) 0.75rem;
     padding: 0;
     border: 0;
     background: none;
