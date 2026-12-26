@@ -242,10 +242,16 @@ html[lang='si'] {
 
 .portfolio-image-lightbox-collage--1 {
   display: block;
+  width: 100%;
+  height: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
-.portfolio-image-lightbox-collage--1 img {
-  display: block;
+.portfolio-image-lightbox-collage--1.is-zoomed img {
+  width: max(125%, min(200%, 900px));
+  max-width: none;
+  height: auto;
 }
 
 .portfolio-image-lightbox-collage--2 {
@@ -934,10 +940,24 @@ button.portfolio-image-tile {
 .portfolio-image-lightbox-root {
   position: fixed;
   inset: 0;
-  z-index: 125;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+  border: 0;
+  background: transparent;
+}
+
+.portfolio-image-lightbox-root[open] {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  padding: 1.25rem;
+}
+
+.portfolio-image-lightbox-root::backdrop {
+  background: transparent;
 }
 
 .portfolio-image-lightbox-scrim {
@@ -956,10 +976,11 @@ button.portfolio-image-tile {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 0.75rem;
-  width: min(960px, 100%);
-  max-height: min(88vh, 900px);
-  padding: 0.85rem;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 0.5rem;
+  width: min(1120px, 100%);
+  max-height: 100%;
+  padding: clamp(0.45rem, 1vw, 0.85rem);
   border: 1px solid var(--border);
   border-radius: 16px;
   background: rgba(15, 23, 42, 0.96);
@@ -974,34 +995,32 @@ button.portfolio-image-tile {
 .portfolio-image-lightbox img {
   display: block;
   width: 100%;
-  max-height: min(72vh, 760px);
   object-fit: contain;
   border-radius: 10px;
   background: rgba(2, 6, 23, 0.35);
 }
 
-.portfolio-image-lightbox-close {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  z-index: 2;
+.portfolio-image-lightbox-close,
+.portfolio-image-lightbox-zoom {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.88);
-  color: var(--text);
+  color: var(--heading-color);
   cursor: pointer;
 }
 
-[data-theme='light'] .portfolio-image-lightbox-close {
+[data-theme='light'] .portfolio-image-lightbox-close,
+[data-theme='light'] .portfolio-image-lightbox-zoom {
   background: rgba(255, 255, 255, 0.96);
 }
 
-.portfolio-image-lightbox-close:hover {
+.portfolio-image-lightbox-close:hover,
+.portfolio-image-lightbox-zoom:hover {
   border-color: var(--accent);
   color: var(--accent-soft);
 }
@@ -1011,14 +1030,16 @@ button.portfolio-image-tile {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.45rem;
   padding: 0 0.15rem;
 }
 
 .portfolio-image-lightbox-caption span {
-  color: var(--text);
-  font-size: 0.92rem;
-  font-weight: 700;
+  flex: 1;
+  color: var(--heading-color);
+  font-size: clamp(0.82rem, 2vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .portfolio-image-lightbox-caption a {
@@ -2645,12 +2666,27 @@ button.portfolio-image-tile {
 }
 
 .experience-media {
+  position: relative;
+  width: 100%;
   margin: 0;
+  padding: 0;
+  cursor: zoom-in;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
   aspect-ratio: 16 / 10;
+}
+
+.experience-media svg {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  box-sizing: content-box;
+  padding: 0.45rem;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(2, 6, 23, 0.76);
 }
 
 .experience-media img {

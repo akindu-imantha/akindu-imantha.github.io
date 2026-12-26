@@ -607,10 +607,12 @@ export const experience = [
     images: [
       {
         src: './images/experience/sarvodaya-animator.jpg',
-      alt: 'Akindu Imantha as Animator at Sarvodaya Rathnapura.',
+        label: 'Animator at Sarvodaya Rathnapura',
+        alt: 'Akindu Imantha as Animator at Sarvodaya Rathnapura.',
       },
       {
         src: './images/optimized/unicef-cash-plus-poster-900.jpg',
+        label: 'UNICEF Cash Plus Project',
         alt: 'UNICEF Cash Plus Project poster for Rathnapura Division.',
       },
     ],
@@ -622,10 +624,12 @@ export const experience = [
     images: [
       {
         src: './images/optimized/ylca-team-1200.jpg',
-      alt: 'Akindu Imantha with the Youth Leadership for Climate Action team.',
+        label: 'Youth Leadership for Climate Action team',
+        alt: 'Akindu Imantha with the Youth Leadership for Climate Action team.',
       },
       {
         src: './images/optimized/ylca-poster-900.jpg',
+        label: 'Youth Leadership for Climate Action poster',
         alt: 'Youth Leadership for Climate Action project poster about enhancing waste recycling for a cleaner city.',
       },
     ],

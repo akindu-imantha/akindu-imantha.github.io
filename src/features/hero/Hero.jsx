@@ -1,92 +1,11 @@
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, Code2, Globe2, HelpCircle, Mail, MapPin, Moon, Phone, Sun, Terminal, X } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { BarChart3, Code2, Globe2, HelpCircle, Mail, MapPin, Moon, Phone, Sun, Terminal } from 'lucide-react';
+import PortfolioImageLightbox from '../../components/PortfolioImageLightbox';
 import { focusAreas, heroData } from '../../data/portfolioData';
 import { trackEvent } from '../../utils/analytics';
 import GitHubContributions from './GitHubContributions';
 import { fadeInUp, staggerContainer } from '../console/motionVariants';
-
-function PortfolioImageLightbox({ item, onClose }) {
-  const gallery = item?.gallery?.length ? item.gallery : item ? [{ src: item.src, alt: item.alt }] : [];
-  useEffect(() => {
-    if (!item) return undefined;
-
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [item, onClose]);
-
-  if (typeof document === 'undefined') return null;
-
-  return createPortal(
-    <AnimatePresence>
-      {item ? (
-        <motion.div
-          key={`${item.src}-${item.label}`}
-          className="portfolio-image-lightbox-root"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-        >
-          <button
-            type="button"
-            className="portfolio-image-lightbox-scrim"
-            aria-label="Close image preview"
-            onClick={onClose}
-          />
-          <motion.div
-            className="portfolio-image-lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={item.label}
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-          >
-            <button type="button" className="portfolio-image-lightbox-close" onClick={onClose} aria-label="Close">
-              <X size={18} />
-            </button>
-            <div className={`portfolio-image-lightbox-collage portfolio-image-lightbox-collage--${gallery.length}`}>
-              {gallery.map((image, index) => (
-                <img
-                  key={`${image.src}-${index}`}
-                  src={image.src}
-                  alt={image.alt || item.alt}
-                  onError={(event) => {
-                    if (item.fallbackSrc && event.currentTarget.src !== item.fallbackSrc) {
-                      event.currentTarget.src = item.fallbackSrc;
-                    }
-                  }}
-                />
-              ))}
-            </div>
-            <div className="portfolio-image-lightbox-caption">
-              <span>{item.label}</span>
-              {item.href && item.external ? (
-                <a href={item.href} target="_blank" rel="noreferrer">
-                  View profile
-                </a>
-              ) : null}
-            </div>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>,
-    document.body,
-  );
-}
 
 export function PortfolioImageBar({ data, className = '' }) {
   const [activeItem, setActiveItem] = useState(null);
@@ -114,7 +33,7 @@ export function PortfolioImageBar({ data, className = '' }) {
               className="portfolio-image-tile"
               aria-label={`View ${item.label}`}
               onClick={() => {
-                setActiveItem({ ...item, gallery: item.gallery?.length ? item.gallery : [{ src: item.src, alt: item.alt }] });
+                setActiveItem(item);
                 trackEvent('moment_preview_open', { label: item.label });
               }}
             >
