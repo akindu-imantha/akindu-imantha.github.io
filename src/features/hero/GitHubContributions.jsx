@@ -63,7 +63,10 @@ function getCacheKey(username, year) {
 function isCalendar(payload) {
   return Boolean(payload
     && Number.isFinite(payload.totalContributions)
-    && Array.isArray(payload.weeks));
+    && Array.isArray(payload.weeks)
+    && payload.weeks.every((week) => Array.isArray(week?.contributionDays)
+      && week.contributionDays.every((day) => typeof day?.date === 'string'
+        && Number.isFinite(day.contributionCount))));
 }
 
 function readCachedCalendar(username, year) {
@@ -97,16 +100,6 @@ async function fetchCalendar(url, controller) {
 }
 
 function GitHubCalendarSkeleton() {
-  const localizedScrollHint = language === 'si'
-    ? '\u0DC3\u0DB8\u0DCA\u0DB4\u0DD6\u0DBB\u0DCA\u0DAB \u0DC0\u0DC3\u0DBB \u0DB6\u0DD0\u0DBD\u0DD3\u0DB8\u0DA7 \u0DAF\u0DD9\u0DB4\u0DC3\u0DA7 \u0D85\u0DB1\u0DD4\u0DA0\u0DBD\u0DB1\u0DBA \u0D9A\u0DBB\u0DB1\u0DCA\u0DB1'
-    : scrollHint;
-  const localizedScrollLeftLabel = language === 'si'
-    ? '\u0DB4\u0DD9\u0DBB \u0DC3\u0DAD\u0DD2 \u0DB6\u0DBD\u0DB1\u0DCA\u0DB1'
-    : scrollLeftLabel;
-  const localizedScrollRightLabel = language === 'si'
-    ? '\u0D8A\u0DC5\u0D9F \u0DC3\u0DAD\u0DD2 \u0DB6\u0DBD\u0DB1\u0DCA\u0DB1'
-    : scrollRightLabel;
-
   return (
     <div className="github-skeleton" aria-hidden="true">
       <span className="github-skeleton-line" />
@@ -254,11 +247,11 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
             </div>
           </div>
           <div className="github-calendar-controls">
-            <span>{localizedScrollHint}</span>
+            <span>{scrollHint}</span>
             <div>
               <button
                 type="button"
-                aria-label={localizedScrollLeftLabel}
+                aria-label={scrollLeftLabel}
                 onClick={() => calendarShellRef.current?.scrollBy({
                   left: -Math.max(180, calendarShellRef.current.clientWidth * 0.75),
                   behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -268,7 +261,7 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
               </button>
               <button
                 type="button"
-                aria-label={localizedScrollRightLabel}
+                aria-label={scrollRightLabel}
                 onClick={() => calendarShellRef.current?.scrollBy({
                   left: Math.max(180, calendarShellRef.current.clientWidth * 0.75),
                   behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',

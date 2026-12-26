@@ -765,9 +765,6 @@ const englishContent = {
     githubLoading: 'Loading latest GitHub activity...',
     githubUnavailable:
       'Live GitHub contributions need the backend GitHub API settings to be configured.',
-    githubCalendarScrollHint: 'Scroll sideways to see the full year',
-    githubCalendarScrollLeft: 'Scroll contributions left',
-    githubCalendarScrollRight: 'Scroll contributions right',
     additionalWork: 'Additional work',
     supportingBuilds: 'Supporting and private builds',
     supportingBuildsText:
