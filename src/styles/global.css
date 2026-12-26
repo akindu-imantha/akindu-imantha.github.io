@@ -7612,8 +7612,7 @@ select {
   padding-left: 2rem;
 }
 
-.timeline--vertical::before,
-.education-timeline::before {
+.timeline--vertical::before {
   position: absolute;
   top: 0.6rem;
   bottom: 0.6rem;
@@ -7627,8 +7626,7 @@ select {
   position: relative;
 }
 
-.timeline--vertical .timeline-item::before,
-.education-timeline-marker {
+.timeline--vertical .timeline-item::before {
   position: absolute;
   top: 1.35rem;
   left: -1.78rem;
@@ -7639,23 +7637,6 @@ select {
   background: #111827;
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent);
   content: '';
-}
-
-.education-timeline {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  padding-left: 2rem;
-}
-
-.education-timeline-item {
-  position: relative;
-}
-
-.education-timeline-marker {
-  left: -1.78rem;
-  top: 1.75rem;
 }
 
 [data-motion='off'] *,
@@ -7704,18 +7685,15 @@ select {
     height: 180px;
   }
 
-  .timeline--vertical,
-  .education-timeline {
+  .timeline--vertical {
     padding-left: 1.55rem;
   }
 
-  .timeline--vertical::before,
-  .education-timeline::before {
+  .timeline--vertical::before {
     left: 0.35rem;
   }
 
-  .timeline--vertical .timeline-item::before,
-  .education-timeline-marker {
+  .timeline--vertical .timeline-item::before {
     left: -1.34rem;
   }
 
@@ -7732,16 +7710,5 @@ select {
   .github-calendar-controls > span {
     max-width: 22ch;
     line-height: 1.4;
-  }
-}
-
-@media (max-width: 520px) {
-  .mobile-tabbar-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .mobile-tabbar-btn {
-    min-height: 44px;
-    font-size: 0.62rem;
   }
 }

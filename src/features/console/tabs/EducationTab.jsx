@@ -103,7 +103,7 @@ export default function EducationTab({ data = {} }) {
         text={section.text}
       />
 
-      <div className="education-timeline">
+      <div className="project-grid">
         {educationItems.map((item) => {
           const moduleSummary = getModuleSummary(academicGradeItems, item.gradeLink);
 
@@ -111,10 +111,9 @@ export default function EducationTab({ data = {} }) {
             <motion.article
               key={item.title}
               variants={fadeInUp}
-              className="project-card console-card education-card education-timeline-item"
+              className="project-card console-card education-card"
               data-tour={item.gradeLink ? 'education-grades' : undefined}
             >
-              <span className="education-timeline-marker" aria-hidden="true" />
               {item.logo && (
                 <div className="education-logo-wrap">
                   <img src={item.logo} alt={item.logoAlt} className="education-logo" />
