@@ -27,7 +27,7 @@ export default function ExperienceTab({ data = {} }) {
         text={section.text}
       />
 
-      <div className="timeline">
+      <div className="timeline timeline--vertical">
         {experienceItems.map((item) => (
           <ExperienceCard
             key={item.title}

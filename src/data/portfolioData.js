@@ -8,6 +8,7 @@
   Monitor,
   Network,
   PenTool,
+  Phone,
   User,
 } from 'lucide-react';
 
@@ -17,9 +18,10 @@ export const heroData = {
   intro:
     'Information Technology undergraduate focused on practical web interfaces, backend presentation, and application building with both web and desktop development experience.',
   meta: ['Rathnapura, Sri Lanka', '(+94) 70 110 7126', 'akindu666imantha@gmail.com'],
-  primaryAction: { href: '#console', label: 'View Details' },
+  primaryAction: { href: '#projects', label: 'View Projects' },
   secondaryAction: { href: './documents/Akindu-Imantha-CV.pdf', label: 'Download CV' },
-  tertiaryAction: { href: 'https://github.com/akindu-imantha', label: 'GitHub' },
+  tertiaryAction: { href: '#contact', label: 'Contact Me' },
+  availabilityLabel: 'Available for internship / freelance work',
   profileImage: './images/profile-hero-cutout.png',
   profileImageAlt: 'Akindu Imantha',
   profileLabel: 'Profile Snapshot',
@@ -552,6 +554,49 @@ export const projects = [
   },
 ];
 
+const projectCaseStudies = {
+  'E-Waste Management Platform': {
+    problem: 'E-waste collection teams need a clearer way to track items, handoffs, and operational progress in one place.',
+    solution: 'A workflow-focused React and Node.js platform that organizes collection records and status changes around the team\'s daily process.',
+    result: 'A practical foundation for reducing manual tracking and making the collection workflow easier to review.',
+    features: ['Collection and item tracking', 'Workflow status visibility', 'Operations-focused interface'],
+  },
+  'Hospital Management System': {
+    problem: 'Patient registration, appointments, and medical records can become difficult to manage when they are separated across manual steps.',
+    solution: 'A C# desktop system backed by MS SQL that brings core patient and appointment workflows into one application.',
+    result: 'A focused desktop workflow that supports faster access to patient information and day-to-day administration.',
+    features: ['Patient registration', 'Appointment handling', 'Medical record management'],
+  },
+  'Personal Portfolio Website': {
+    problem: 'A technical portfolio needs to communicate skills, projects, personality, and evidence of work without overwhelming visitors.',
+    solution: 'A responsive React and Vite interface with terminal-inspired navigation, bilingual content, theme support, analytics, and project previews.',
+    result: 'A single place to explore technical work, education, community experience, and contact options across desktop and mobile.',
+    features: ['Responsive terminal-style navigation', 'English and Sinhala content', 'GitHub activity and project previews'],
+  },
+  'Railway Reservation System': {
+    problem: 'A reservation system must handle changing seat availability, cancellations, passenger search, and route selection predictably.',
+    solution: 'A Java console application using data structures, queue handling, undo support, sorting, and Dijkstra shortest-path routing.',
+    result: 'A solid algorithm-focused project that demonstrates state management and practical problem solving beyond basic CRUD flows.',
+    features: ['Booking and cancellation', 'Waiting queue and undo support', 'Passenger search and shortest paths'],
+  },
+  'AI Medical Report Assistant': {
+    problem: 'Medical reports can be difficult for non-specialists to understand, especially when the explanation needs to work across several report types and languages.',
+    solution: 'An educational React assistant that accepts report context and produces clearer explanations in English or Sinhala.',
+    result: 'A user-focused AI interface that makes complex report terminology easier to explore while keeping the product positioned as educational support.',
+    features: ['Multiple report categories', 'English and Sinhala explanations', 'Upload and explanation workflow'],
+  },
+  'School Management System': {
+    problem: 'Parents and school staff need a dependable view of attendance and daily records without relying on disconnected updates.',
+    solution: 'A Laravel, PHP, and MySQL system designed around attendance tracking, parent updates, and everyday school records.',
+    result: 'A private supporting build that demonstrates database-backed workflows and a clear focus on real users.',
+    features: ['Attendance records', 'Parent updates', 'Daily school data tracking'],
+  },
+};
+
+projects.forEach((project) => {
+  project.caseStudy = projectCaseStudies[project.title];
+});
+
 export const experience = [
   {
     period: '2023 Jun - 2024 May',
@@ -607,6 +652,12 @@ export const contactLinks = [
     href: 'https://www.behance.net/akinduimantha',
     label: 'behance.net/akinduimantha',
     icon: PenTool,
+    external: true,
+  },
+  {
+    href: 'https://wa.me/94701107126',
+    label: 'WhatsApp chat',
+    icon: Phone,
     external: true,
   },
 ];
@@ -677,6 +728,13 @@ const englishContent = {
     terminal: 'Terminal',
     languageToggleLabel: 'Switch to Sinhala',
     themeToggleLabel: 'Toggle light and dark mode',
+    motionToggleLabel: 'Toggle interface animations',
+    motionOn: 'Motion',
+    motionOff: 'Still',
+    caseStudyLabel: 'View case study',
+    caseStudyClose: 'Close case study',
+    keyFeatures: 'Key features',
+    technologies: 'Technologies',
     searchPlaceholder: "grep -i 'search...'",
     searchLabel: 'Search portfolio content',
     nowViewing: 'Now viewing',
@@ -707,6 +765,9 @@ const englishContent = {
     githubLoading: 'Loading latest GitHub activity...',
     githubUnavailable:
       'Live GitHub contributions need the backend GitHub API settings to be configured.',
+    githubCalendarScrollHint: 'Scroll sideways to see the full year',
+    githubCalendarScrollLeft: 'Scroll contributions left',
+    githubCalendarScrollRight: 'Scroll contributions right',
     additionalWork: 'Additional work',
     supportingBuilds: 'Supporting and private builds',
     supportingBuildsText:
@@ -715,238 +776,6 @@ const englishContent = {
 };
 
 
-/*
- * Legacy Sinhala copy retained temporarily for source-history reference only.
- * It contains irreversible replacement characters and must never be compiled
- * or used as translation data. The active Sinhala content is defined below.
-const cleanSinhalaContent = {
-  ...englishContent,
-  heroData: {
-    ...heroData,
-    eyebrow: 'Full Stack Developer Portfolio',
-    intro:
-      'ප�`‍රායෝ�S��a web interfaces, backend presentation, ි� web/desktop application development �Sැන �&වධානය ද�"න Information Technology undergraduate �a�"න�"�a�`.',
-    primaryAction: { ...heroData.primaryAction, label: 'ව�ි�`තර බලන�`න' },
-    secondaryAction: { ...heroData.secondaryAction, label: 'CV බා�Sන�`න' },
-    tertiaryAction: { ...heroData.tertiaryAction, label: 'GitHub' },
-    profileLabel: 'Profile ිාරා�ශය',
-    profileTitle: 'Online presentation ��a�aට පැ�ැද�ල�, polish �a�& වැඩ න�ර�`මාණය �a�ර�ම',
-    profileText:
-      'ම�S�a පි�බ�ම academic IT study, graphic tools, web development foundations, ි� hands-on project work ��aට ��aත� ව�"නවා.',
-  },
-  focusAreas: [
-    'React portfolio interfaces',
-    'Responsive web design',
-    'C# desktop application development',
-    'HTML, CSS, JavaScript, ි� PHP',
-  ],
-  aboutCards: [
-    {
-      title: 'වර�`තමාන ද�ශාව',
-      text:
-        'IT undergraduate �a�"න�"�a�` ව�ද��ට practical software solutions, clear interfaces, ි� real user workflows ව�ිඳන systems �S�Sඩනැ�S�ම �Sැන �&වධානය ද�"ම�.',
-    },
-    {
-      title: 'තා�a�`�ණ��a පරාිය',
-      text:
-        'Frontend development, desktop application work, database-backed systems, React, C#, PHP, Laravel, ි� MySQL ම�S�a experience ��aට �!ත��&ත�` ව�a.',
-    },
-    {
-      title: 'Project approach',
-      text:
-        'මම structured, usable, ි� present �aරන�`න ප�ි� වැඩ �S�Sඩන�Sන �&තර layout quality, clean workflows, ි� practical implementation �Sැන �&වධානය ද�"ම�.',
-    },
-    {
-      title: 'ව�"නත�` ශ�a�`ත�න�`',
-      text:
-        'Coding වලට �&මතරව graphic tools, documentation, ි� community project experience ම�S�a technical execution ි� communication ��aට ි�ාය ද�a�`වය�.',
-    },
-  ],
-  creativeProfile: {
-    ...creativeProfile,
-    title: 'Graphic design presence',
-    text:
-      'Behance �ර�ා මම visual work publish �aරන �&තර layout-focused design pieces ි� creative presentation skills ��� දැ�a�Sත �ැ�a.',
-    link: { ...creativeProfile.link, label: 'Behance profile බලන�`න' },
-  },
-  education: [
-    {
-      ...education[0],
-      text:
-        'First year diploma level ි� second year higher diploma level coursework �ර�ා undergraduate level studies ිම�`ප�ර�`ණ �aර �!ත.',
-      gradeButtonLabel: 'Moratuwa grades බලන�`න',
-    },
-    {
-      ...education[1],
-      text:
-        'Secure systems, networking, ි� practical information security foundations �Sැන �&වධානය ද�"න cyber security degree studies �aරම�න�` ි�ට�.',
-      gradeButtonLabel: 'SLTC grades බලන�`න',
-    },
-    {
-      ...education[2],
-      text: [
-        'A/L 2022: Accounting, Business Studies, ි� ICT.',
-        'O/L 2018: ICT, Mathematics, Science, English, Sinhala, History, Art, ි� Civic Studies.',
-      ],
-    },
-  ],
-  academicGrades: [
-    {
-      ...academicGrades[0],
-      summary:
-        'නිල ප්‍රතිඵල අනුව සම්පූර්ණ කළ විෂයයන් සහ ශ්‍රේණි මෙහි පෙන්විය හැක.',
-    },
-    {
-      ...academicGrades[1],
-      summary:
-        'වත්මන් උපාධි මොඩියුල ක්‍රියාත්මක වෙමින් පවතින ලෙස පෙන්වා, ප්‍රතිඵල නිකුත් වූ පසු ශ්‍රේණි යාවත්කාලීන කරන්න.',
-    },
-    {
-      ...academicGrades[2],
-      summary:
-        'A/L subjects business knowledge ි� ICT background ��a ප�"න�`ව�මට useful ව�a.',
-    },
-    {
-      ...academicGrades[3],
-      summary:
-        'Main portfolio ��a clean තබා�S�"න O/L subjects detailed page ��a�a ප�"න�`ව�ය �ැ�a.',
-    },
-  ],
-  projects: [
-    {
-      ...projects[0],
-      category: 'ප�`‍රධාන project',
-      description:
-        'E-waste collection, item tracking, ි� workflow management ිඳ�ා operations-focused platform ��a�a�`.',
-      statusText: 'Development ව�"ම�න�`',
-    },
-    {
-      ...projects[1],
-      category: 'ප�`‍රධාන project',
-      description:
-        'Patient registration, appointments, ි� medical record handling ිඳ�ා desktop system ��a�a�`.',
-      statusText: 'Demo ත�බ�a',
-      previewLabel: 'Demo බලන�`න',
-    },
-    {
-      ...projects[2],
-      category: 'ප�`‍රධාන project',
-      description:
-        'Skills, project work, ි� experience පැ�ැද�ල�ව ප�"න�`ව�මට responsive portfolio interface ��a�a�`.',
-    },
-    {
-      ...projects[3],
-      category: 'ප්‍රධාන project',
-      description:
-        'Java console railway reservation system එකක්. Booking, cancellation, waiting list, undo, passenger search, sorting සහ shortest-path routes ඇතුළත් වේ.',
-      statusText: 'Public repository',
-    },
-    {
-      ...projects[4],
-      category: 'Supporting project',
-      description:
-        'Parent updates ි� daily record tracking ිඳ�ා attendance-focused school system ��a�a�`.',
-    },
-  ],
-  experience: [
-    {
-      ...experience[0],
-      text:
-        'Humanitarian cash transfer programme ��a�a�` ිඳ�ා community-based nutrition promotion, monitoring, ි� capacity development වලට ි�ාය ව�ය.',
-    },
-    {
-      ...experience[1],
-      text:
-        'Sustainable projects ිඳ�ා knowledge, skills, ි� collaboration �S�Sඩනැ�S�මට British Council climate action programme ��aට ි�භා�S� ව�ය.',
-    },
-  ],
-  tabs: [
-    { ...tabs[0], label: 'මා �Sැන' },
-    { ...tabs[1], label: '�&ධ�`‍යාපනය' },
-    { ...tabs[2], label: '�a�ිලතා' },
-    { ...tabs[3], label: 'ව�`‍යාප��ත�' },
-    { ...tabs[4], label: '�&ත�`දැ�a�ම�`' },
-    { ...tabs[5], label: 'ිම�`බන�`ධ වන�`න' },
-  ],
-  sections: {
-    about: {
-      eyebrow: './about.sh',
-      title: 'Practical ි� user-focused IT undergraduate �a�"න�"�a�`.',
-      text:
-        'Practical software development, creative design, ි� security-minded thinking ��aට ��a�`�aරලා digital experiences �S�Sඩන�Sනවා.',
-    },
-    education: {
-      eyebrow: './education.sh',
-      title: '�&ධ�`‍යාපන පි�බ�ම',
-      text:
-        'School qualifications, undergraduate IT learning, ි� completed courses/certifications ම�S�a technical foundation ��aට ි�ාය ද�a�`වය�.',
-    },
-    skills: {
-      eyebrow: './skills.sh',
-      title: 'තා�a�`�ණ��a �ැ�a�යාවන�`',
-      text:
-        'Development ි� creative work ිඳ�ා මම භාව�තා �aරන technical skills, tools, ි� software ම�"�� ප�"න�`වය�.',
-    },
-    projects: {
-      eyebrow: './projects.sh',
-      title: 'තෝරා�Sත�` වැඩ',
-      text:
-        'ශ�a�`ත�මත�` builds �0��&�න�` ප�"න�`වා, private ි� supporting work ව�"නම layout ��a�a�න�` ප�"න�`වා �!ත.',
-    },
-    experience: {
-      eyebrow: './experience.sh',
-      title: 'Leadership ි� community involvement',
-      text:
-        'Communication ි� coordination skills වර�`ධනය �a�& programme participation ි� field-based work ම�S�a පි�බ�මට �!ත��&ත�` ව�a.',
-    },
-    contact: {
-      eyebrow: './contact.sh',
-      title: 'ිම�`බන�`ධ වන�`න',
-      text: 'Opportunities, collaboration, ි� portfolio discussions ිඳ�ා ිම�`බන�`ධ ව�ය �ැ�a.',
-    },
-  },
-  ui: {
-    ...englishContent.ui,
-    terminal: 'ටර�`ම�නල�`',
-    languageToggleLabel: 'Switch to English',
-    searchPlaceholder: "grep -i 'ි�Sයන�`න...'",
-    searchLabel: 'Portfolio content ි�Sයන�`න',
-    nowViewing: 'දැනට බලන�`න�a',
-    search: 'ි�"ව�ම',
-    searchResults: 'ි�"ව�ම�` ප�`‍රත�ඵල',
-    noResults: 'ප�`‍රත�ඵල නැත',
-    noResultsText: 'ම�"යට �Sැලප�"න �a�ි�ව�a�` �ම� න�Sව�ය',
-    resultsFor: 'ප�`‍රත�ඵල',
-    resultsText: '�බ�a search ��aට �Sැලප�"න ි�යල� �a�Sටි�` ම�"�� දැ�a�`ව�a.',
-    matchingSkills: '�Sැලප�"න �a�ිලතා ි� ම�"වලම�`',
-    matchingProjects: '�Sැලප�"න ව�`‍යාප��ත�',
-    matchingExperience: '�Sැලප�"න �&ත�`දැ�a�ම�`',
-    matchingLinks: '�Sැලප�"න ිබැඳ�',
-    more: 'තව',
-    scrollHint: 'තව ප��&ට',
-    coursesTitle: 'Courses ි� certifications',
-    gradesButton: 'Subjects ි� grades බලන�`න',
-    gradesBack: 'Portfolio ��aට � පි�',
-    gradesEyebrow: './grades.sh',
-    gradesTitle: 'Subjects ි� grades',
-    gradesText:
-      'Main education section ��a crowd න�S�aර, visitors ලට completed subjects ි� results බලන�`න ව�"නම academic view ��a�a�`.',
-    programmingTitle: 'Programming ි� web',
-    toolsTitle: 'Tools ි� creative software',
-    creativeProfile: 'Creative profile',
-    githubEyebrow: 'github activity',
-    githubProfileLink: 'GitHub බලන�`න',
-    githubLoading: 'Latest GitHub activity load ව�"ම�න�`...',
-    githubUnavailable:
-      'Live GitHub contributions ප�"න�`ව�මට backend GitHub API settings configure �a�& ය�ත�ය�.',
-    additionalWork: '�&මතර වැඩ',
-    supportingBuilds: 'Supporting ි� private builds',
-    supportingBuildsText:
-      '�a�ඩා �ෝ non-public projects ව�"නම group �aර �!ත� න�ිා main work ��aට පැ�ැද�ල� first impression ��a�a�` ලැබ�a.',
-  },
-};
-
-*/
 
 // The Sinhala copy is stored as proper Unicode text.
 const windows1252Byte = (character) => {
@@ -1001,8 +830,6 @@ const decodeMojibake = (value) => {
   return value;
 };
 
-// Keep translated copy as UTF-8 source text. Do not attempt to repair text at
-// runtime: replacement characters (�) mean the original characters are lost.
 const sinhalaContent = {
   ...englishContent,
   heroData: {
@@ -1010,7 +837,7 @@ const sinhalaContent = {
     eyebrow: 'සම්පූර්ණ-ස්ටැක් සංවර්ධක කළඹ',
     name: 'ආයුබෝවන්, මම අකිඳු ඉමන්ත',
     intro: 'ප්‍රායෝගික වෙබ් අතුරුමුහුණත්, බැක්එන්ඩ් ඉදිරිපත් කිරීම සහ වෙබ් හා ඩෙස්ක්ටොප් යෙදුම් සංවර්ධනය කෙරෙහි අවධානය යොමු කරන තොරතුරු තාක්ෂණ උපාධි අපේක්ෂකයෙකි.',
-    primaryAction: { ...heroData.primaryAction, label: 'විස්තර බලන්න' },
+    primaryAction: { ...heroData.primaryAction, label: 'ව්‍යාපෘති බලන්න' },
     secondaryAction: { ...heroData.secondaryAction, label: 'CV බාගන්න' },
     profileLabel: 'පැතිකඩ සාරාංශය',
     profileTitle: 'අන්තර්ජාලයේ පැහැදිලිව ඉදිරිපත් කළ හැකි, නිමාව ඇති වැඩ නිර්මාණය කිරීම',
@@ -1041,6 +868,22 @@ const sinhalaContent = {
     ...englishContent.ui,
     terminal: 'ටර්මිනලය', languageToggleLabel: 'ඉංග්‍රීසි වෙත මාරු වන්න', searchPlaceholder: "grep -i 'සොයන්න...'", searchLabel: 'කළඹ අන්තර්ගතය සොයන්න', nowViewing: 'දැනට බලමින්', search: 'සොයන්න', searchResults: 'සෙවුම් ප්‍රතිඵල', noResults: 'ප්‍රතිඵල හමු නොවීය', noResultsText: 'මෙයට ගැළපෙන අන්තර්ගතයක් හමු නොවීය', resultsFor: 'සඳහා ප්‍රතිඵල', resultsText: 'ඔබගේ සෙවුමට ගැළපෙන සියල්ල මෙහි දැක්වේ.', matchingSkills: 'ගැළපෙන කුසලතා සහ මෙවලම්', matchingProjects: 'ගැළපෙන ව්‍යාපෘති', matchingExperience: 'ගැළපෙන අත්දැකීම්', matchingLinks: 'ගැළපෙන සබැඳි', more: 'තවත්', scrollHint: 'තවත් පහළින්', coursesTitle: 'පාඨමාලා සහ සහතික', gradesButton: 'විෂයයන් සහ ප්‍රතිඵල බලන්න', gradesBack: 'කළඹ වෙත ආපසු', gradesTitle: 'විෂයයන් සහ ප්‍රතිඵල', gradesText: 'ප්‍රධාන අධ්‍යාපන අංශය පිරී නොයන ලෙස විෂයයන් සහ ප්‍රතිඵල සඳහා වෙනම දසුනක්.', programmingTitle: 'ක්‍රමලේඛනය සහ වෙබ්', toolsTitle: 'මෙවලම් සහ නිර්මාණාත්මක මෘදුකාංග', creativeProfile: 'නිර්මාණාත්මක පැතිකඩ', githubProfileLink: 'GitHub බලන්න', githubLoading: 'නවතම GitHub ක්‍රියාකාරකම් පූරණය වෙමින්...', additionalWork: 'අමතර වැඩ', supportingBuilds: 'සහායක සහ පෞද්ගලික ව්‍යාපෘති', supportingBuildsText: 'කුඩා හෝ ප්‍රසිද්ධ නොවන ව්‍යාපෘති වෙනම කාණ්ඩගත කර ඇත.',
   },
+};
+
+sinhalaContent.heroData = {
+  ...sinhalaContent.heroData,
+  tertiaryAction: {
+    ...sinhalaContent.heroData.tertiaryAction,
+    label: '\u0DC3\u0DB8\u0DCA\u0DB6\u0DB1\u0DCA\u0DB0 \u0DC0\u0DB1\u0DCA\u0DB1',
+  },
+  availabilityLabel: '\u0DC3\u0DD3\u0DB8\u0DD2\u0DAD \u0DC3\u0DA2\u0DD3\u0DC0\u0DD2\u0D9A\u0DBB\u0DAB \u0D85\u0DC0\u0DC1\u0DCA\u200D\u0DBA\u0DBA\u0DCA\u200D\u0DBA',
+};
+
+sinhalaContent.ui = {
+  ...sinhalaContent.ui,
+  motionToggleLabel: 'Toggle interface animations',
+  motionOn: 'Motion',
+  motionOff: 'Still',
 };
 
 export const portfolioContent = {

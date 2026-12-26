@@ -62,6 +62,7 @@ export default function ProjectsTab({ data = {} }) {
               key={project.title}
               Component={motion.article}
               project={project}
+              ui={data.ui}
               variant="featured"
               variants={fadeInUp}
             />
@@ -100,6 +101,7 @@ export default function ProjectsTab({ data = {} }) {
                   key={project.title}
                   Component={motion.article}
                   project={project}
+                  ui={data.ui}
                   variant="compact"
                   variants={fadeInUp}
                 />

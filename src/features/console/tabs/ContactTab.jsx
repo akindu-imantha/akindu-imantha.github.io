@@ -216,7 +216,11 @@ export default function ContactTab({ data = {} }) {
           </label>
 
           {status.message ? (
-            <p className={`contact-form-status contact-form-status--${status.type}`}>
+            <p
+              className={`contact-form-status contact-form-status--${status.type}`}
+              role={status.type === 'error' ? 'alert' : 'status'}
+              aria-live="polite"
+            >
               {status.message}
             </p>
           ) : null}

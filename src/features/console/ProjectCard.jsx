@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ExternalLink, Github, X } from 'lucide-react';
 import { trackEvent } from '../../utils/analytics';
 
 function getProjectActions(project) {
@@ -16,15 +19,139 @@ function getProjectActions(project) {
   ].filter(Boolean);
 }
 
+function getTechnologyTags(project) {
+  if (Array.isArray(project.technologies) && project.technologies.length) {
+    return project.technologies;
+  }
+
+  return String(project.stack ?? '')
+    .split(',')
+    .map((technology) => technology.trim())
+    .filter(Boolean);
+}
+
+function ProjectCaseStudyModal({ project, onClose, ui = {} }) {
+  useEffect(() => {
+    if (!project) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose, project]);
+
+  if (!project || typeof document === 'undefined') return null;
+
+  const caseStudy = project.caseStudy ?? {};
+  const screenshots = caseStudy.images?.length
+    ? caseStudy.images
+    : project.previewImage
+      ? [{ src: project.previewImage, alt: project.previewAlt ?? `${project.title} preview` }]
+      : [];
+
+  return createPortal(
+    <AnimatePresence>
+      <motion.div
+        className="case-study-modal-root"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+      >
+        <button
+          type="button"
+          className="case-study-modal-scrim"
+          aria-label={ui.caseStudyClose ?? 'Close case study'}
+          onClick={onClose}
+        />
+        <motion.article
+          className="case-study-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-title"
+          initial={{ opacity: 0, y: 18, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 18, scale: 0.98 }}
+        >
+          <header className="case-study-modal-header">
+            <div>
+              <p className="project-kicker">{project.category ?? 'Case study'}</p>
+              <h2 id="case-study-title">{project.title}</h2>
+              <p>{project.description}</p>
+            </div>
+            <button type="button" className="case-study-modal-close" onClick={onClose} aria-label={ui.caseStudyClose ?? 'Close case study'}>
+              <X size={19} />
+            </button>
+          </header>
+
+          {screenshots.length ? (
+            <div className={`case-study-screenshots case-study-screenshots--${Math.min(screenshots.length, 3)}`}>
+              {screenshots.slice(0, 3).map((image, index) => (
+                <img key={`${image.src}-${index}`} src={image.src} alt={image.alt ?? project.title} loading={index ? 'lazy' : 'eager'} />
+              ))}
+            </div>
+          ) : null}
+
+          <div className="case-study-tech-list" aria-label={ui.technologies ?? 'Technologies'}>
+            {getTechnologyTags(project).map((technology) => <span key={technology}>{technology}</span>)}
+          </div>
+
+          <div className="case-study-detail-grid">
+            {[
+              ['Problem', caseStudy.problem],
+              ['Solution', caseStudy.solution],
+              ['Result', caseStudy.result],
+            ].map(([label, value]) => value ? (
+              <section key={label}>
+                <p className="project-kicker">{label}</p>
+                <p>{value}</p>
+              </section>
+            ) : null)}
+          </div>
+
+          {caseStudy.features?.length ? (
+            <section className="case-study-features">
+              <p className="project-kicker">{ui.keyFeatures ?? 'Key features'}</p>
+              <ul>
+                {caseStudy.features.map((feature) => <li key={feature}>{feature}</li>)}
+              </ul>
+            </section>
+          ) : null}
+
+          <div className="case-study-modal-actions">
+            {getProjectActions(project).filter((action) => action.href && !action.disabled).map((action) => (
+              <a key={action.label} className={`project-link${action.variant === 'secondary' ? ' secondary' : ''}`} href={action.href} target="_blank" rel="noreferrer">
+                {action.label.toLowerCase().includes('github') ? <Github size={15} /> : <ExternalLink size={15} />}
+                {action.label}
+              </a>
+            ))}
+          </div>
+        </motion.article>
+      </motion.div>
+    </AnimatePresence>,
+    document.body,
+  );
+}
+
 export default function ProjectCard({
   project,
   Component = 'article',
   variant = 'default',
+  ui = {},
   ...rest
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
   const previewHref = project.previewUrl ?? project.secondaryUrl ?? project.liveUrl;
   const actions = getProjectActions(project);
+  const technologyTags = getTechnologyTags(project);
   const statusToneClass = project.statusTone ? `project-status--${project.statusTone}` : '';
   const className = ['project-card', 'console-card', `project-card--${variant}`].join(' ');
 
@@ -65,6 +192,9 @@ export default function ProjectCard({
         <div>
           {project.category ? <p className="project-kicker">{project.category}</p> : null}
           <p className="project-stack">{project.stack}</p>
+          <div className="project-tech-list" aria-label={ui.technologies ?? 'Technologies'}>
+            {technologyTags.map((technology) => <span key={technology}>{technology}</span>)}
+          </div>
         </div>
         {project.statusText ? (
           <span className={['project-status', statusToneClass].filter(Boolean).join(' ')}>
@@ -129,6 +259,23 @@ export default function ProjectCard({
           })}
         </div>
       ) : null}
+      {project.caseStudy ? (
+        <button
+          type="button"
+          className="project-link case-study-trigger"
+          onClick={() => {
+            setIsCaseStudyOpen(true);
+            trackEvent('project_case_study_open', { label: project.title });
+          }}
+        >
+          {ui.caseStudyLabel ?? 'View case study'}
+        </button>
+      ) : null}
+      <ProjectCaseStudyModal
+        project={isCaseStudyOpen ? project : null}
+        onClose={() => setIsCaseStudyOpen(false)}
+        ui={ui}
+      />
     </Component>
   );
 }

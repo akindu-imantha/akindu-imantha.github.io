@@ -11,6 +11,11 @@
       content="Akindu Imantha - Software Engineer and Web Developer from Sri Lanka. Explore my portfolio, projects, skills and experience."
     />
     <meta name="author" content="Akindu Imantha" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="application-name" content="Akindu Imantha Portfolio" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/profile-hero-cutout.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,6 +28,8 @@
     />
     <link rel="canonical" href="https://akindu-imantha.github.io/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Akindu Imantha Portfolio" />
+    <meta property="og:locale" content="en_LK" />
     <meta property="og:title" content="Akindu Imantha | Software Engineer & Web Developer" />
     <meta
       property="og:description"
@@ -30,6 +37,7 @@
     />
     <meta property="og:url" content="https://akindu-imantha.github.io/" />
     <meta property="og:image" content="https://akindu-imantha.github.io/images/profile-hero.png" />
+    <meta property="og:image:alt" content="Akindu Imantha software engineer portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Akindu Imantha | Software Engineer & Web Developer" />
     <meta
@@ -37,6 +45,7 @@
       content="Akindu Imantha - Software Engineer and Web Developer from Sri Lanka. Explore my portfolio, projects, skills and experience."
     />
     <meta name="twitter:image" content="https://akindu-imantha.github.io/images/profile-hero.png" />
+    <meta name="twitter:creator" content="@akindu_imantha" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,6 +55,7 @@
         "url": "https://akindu-imantha.github.io/",
         "image": "https://akindu-imantha.github.io/images/profile-hero.png",
         "jobTitle": "Software Engineer and Web Developer",
+        "mainEntityOfPage": "https://akindu-imantha.github.io/",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rathnapura",
@@ -75,13 +85,17 @@
     <script>
       (() => {
         let storedTheme = null;
+        let storedMotion = null;
         try {
           storedTheme = localStorage.getItem('portfolio-theme');
+          storedMotion = localStorage.getItem('portfolio-animations');
         } catch {
           // Use the default theme when browser storage is unavailable.
         }
         document.documentElement.dataset.theme =
           storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
+        document.documentElement.dataset.motion =
+          storedMotion === 'off' ? 'off' : 'on';
       })();
     </script>
     <div id="root"></div>

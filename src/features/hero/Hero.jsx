@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, Code2, Github, Globe2, HelpCircle, Mail, MapPin, Moon, Phone, Sun, Terminal, X } from 'lucide-react';
+import { BarChart3, Code2, Globe2, HelpCircle, Mail, MapPin, Moon, Pause, Phone, Play, Sun, Terminal, X } from 'lucide-react';
 import { focusAreas, heroData } from '../../data/portfolioData';
 import { trackEvent } from '../../utils/analytics';
 import GitHubContributions from './GitHubContributions';
@@ -143,8 +143,10 @@ export default function Hero({
   content = { heroData, focusAreas, ui: { terminal: 'Terminal' } },
   language = 'en',
   theme = 'dark',
+  animationsEnabled = true,
   onLanguageToggle,
   onThemeToggle,
+  onAnimationsToggle,
   onGuideOpen,
 }) {
   const [isProfileImageLoaded, setIsProfileImageLoaded] = useState(false);
@@ -152,6 +154,7 @@ export default function Hero({
   const areas = content.focusAreas ?? focusAreas;
   const ui = content.ui ?? {};
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
+  const MotionIcon = animationsEnabled ? Pause : Play;
 
   return (
     <header className="hero">
@@ -218,6 +221,17 @@ export default function Hero({
             <ThemeIcon size={16} />
             <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
+          <button
+            type="button"
+            className="nav-toggle nav-toggle--icon motion-toggle"
+            onClick={onAnimationsToggle}
+            aria-pressed={animationsEnabled}
+            aria-label={ui.motionToggleLabel ?? 'Toggle animations'}
+            title={ui.motionToggleLabel ?? 'Toggle animations'}
+          >
+            <MotionIcon size={16} />
+            <span>{animationsEnabled ? (ui.motionOn ?? 'Motion') : (ui.motionOff ?? 'Still')}</span>
+          </button>
         </div>
       </motion.nav>
 
@@ -231,6 +245,10 @@ export default function Hero({
           <motion.p variants={fadeInUp} className="eyebrow">
             {hero.eyebrow}
           </motion.p>
+          <motion.div variants={fadeInUp} className="availability-badge">
+            <span className="availability-dot" aria-hidden="true" />
+            {hero.availabilityLabel ?? 'Available for internship / freelance work'}
+          </motion.div>
           <motion.h1 variants={fadeInUp}>{hero.name}</motion.h1>
           <motion.p variants={fadeInUp} className="intro">
             {hero.intro}
@@ -277,11 +295,11 @@ export default function Hero({
               <a
                 href={hero.tertiaryAction.href}
                 className="secondary-button icon-button-link"
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent('external_link_click', { label: hero.tertiaryAction.href })}
+                target={hero.tertiaryAction.external ? '_blank' : undefined}
+                rel={hero.tertiaryAction.external ? 'noreferrer' : undefined}
+                onClick={() => trackEvent('hero_action_click', { label: hero.tertiaryAction.label })}
               >
-                <Github size={18} />
+                <Mail size={18} />
                 <span>{hero.tertiaryAction.label}</span>
               </a>
             ) : null}

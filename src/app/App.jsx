@@ -18,6 +18,7 @@ const INTRO_SESSION_KEY = 'portfolio-intro-played';
 
 function shouldShowIntro() {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  if (readLocalStorage('portfolio-animations') === 'off') return false;
   try {
     return window.sessionStorage.getItem(INTRO_SESSION_KEY) !== 'true';
   } catch {
@@ -46,6 +47,10 @@ function getStoredTheme() {
   return storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
 }
 
+function getStoredAnimations() {
+  return readLocalStorage('portfolio-animations') !== 'off';
+}
+
 function PageLoading() {
   return <main className="page-loading" aria-live="polite">Loading...</main>;
 }
@@ -65,9 +70,32 @@ const guidePromptCopy = {
   },
 };
 
+// Keep the active Sinhala prompt in UTF-8. The older object above is retained
+// only for compatibility with existing source history and is not rendered.
+const activeGuidePromptCopy = {
+  en: guidePromptCopy.en,
+  si: {
+    title: 'ඉක්මන් මාර්ගෝපදේශයක් අවශ්‍යද?',
+    text: 'ප්‍රධාන කොටස් කෙටියෙන් හඳුන්වා දෙන කෙටි මාර්ගෝපදේශයක් බලන්න. කැමති නම් එය මඟහැර සාමාන්‍ය ලෙස බලන්න.',
+    start: 'මාර්ගෝපදේශය අරඹන්න',
+    dismiss: 'දැන් එපා',
+  },
+};
+
+const repairedGuidePromptCopy = {
+  en: guidePromptCopy.en,
+  si: {
+    title: '\u0D89\u0D9A\u0DCA\u0DB8\u0DB1\u0DCA \u0DB8\u0DCF\u0DBB\u0DCA\u0D9C\u0DDD\u0DB4\u0DAF\u0DDA\u0DC1\u0DBA\u0D9A\u0DCA \u0D85\u0DC0\u0DC1\u0DCA\u200D\u0DBA\u0DAF?',
+    text: '\u0DB4\u0DCA\u200D\u0DBB\u0DB0\u0DCF\u0DB1 \u0D9A\u0DDC\u0DA7\u0DC3\u0DCA \u0D9A\u0DD9\u0DA7\u0DD2\u0DBA\u0DD9\u0DB1\u0DCA \u0DC4\u0DB3\u0DD4\u0DB1\u0DCA\u0DC0\u0DCF \u0DAF\u0DD9\u0DB1 \u0D9A\u0DD9\u0DA7\u0DD2 \u0DB8\u0DCF\u0DBB\u0DCA\u0D9C\u0DDD\u0DB4\u0DAF\u0DDA\u0DC1\u0DBA\u0D9A\u0DCA \u0DB6\u0DBD\u0DB1\u0DCA\u0DB1. \u0D9A\u0DD0\u0DB8\u0DAD\u0DD2 \u0DB1\u0DB8\u0DCA \u0D91\u0DBA \u0DB8\u0D9F\u0DC4\u0DD0\u0DBB \u0DC3\u0DCF\u0DB8\u0DCF\u0DB1\u0DCA\u200D\u0DBA \u0DBD\u0DD9\u0DC3 \u0DB6\u0DBD\u0DB1\u0DCA\u0DB1.',
+    start: '\u0DB8\u0DCF\u0DBB\u0DCA\u0D9C\u0DDD\u0DB4\u0DAF\u0DDA\u0DC1\u0DBA \u0D85\u0DBB\u0DB9\u0DB1\u0DCA\u0DB1',
+    dismiss: '\u0DAF\u0DD0\u0DB1\u0DCA \u0D91\u0DB4\u0DCF',
+  },
+};
+
 function App() {
   const [language, setLanguage] = useState(() => readLocalStorage('portfolio-language', 'en'));
   const [theme, setTheme] = useState(getStoredTheme);
+  const [animationsEnabled, setAnimationsEnabled] = useState(getStoredAnimations);
   const [litePerformanceMode] = useState(() => {
     const enabled = shouldUseLitePerformanceMode();
 
@@ -150,11 +178,22 @@ function App() {
   }, [litePerformanceMode]);
 
   useEffect(() => {
+    document.documentElement.dataset.motion = animationsEnabled ? 'on' : 'off';
+    writeLocalStorage('portfolio-animations', animationsEnabled ? 'on' : 'off');
+  }, [animationsEnabled]);
+
+  useEffect(() => {
     document.documentElement.lang = language === 'si' ? 'si' : 'en';
     document.title = language === 'si'
       ? 'අකිඳු ඉමන්ත | Software Engineer & Web Developer'
       : 'Akindu Imantha | Software Engineer & Web Developer';
     writeLocalStorage('portfolio-language', language);
+  }, [language]);
+
+  useEffect(() => {
+    document.title = language === 'si'
+      ? 'අකිඳු ඉමන්ත | Software Engineer & Web Developer'
+      : 'Akindu Imantha | Software Engineer & Web Developer';
   }, [language]);
 
   useEffect(() => {
@@ -232,11 +271,11 @@ function App() {
     }
   };
 
-  const guidePrompt = guidePromptCopy[language] ?? guidePromptCopy.en;
+  const guidePrompt = activeGuidePromptCopy[language] ?? activeGuidePromptCopy.en;
   const pageShellClass = `page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`;
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={animationsEnabled ? 'user' : 'always'}>
     <div id="top" className={pageShellClass}>
       <AnimatePresence>
         {showIntro ? (
@@ -265,8 +304,10 @@ function App() {
             content={content}
             language={language}
             theme={theme}
+            animationsEnabled={animationsEnabled}
             onLanguageToggle={toggleLanguage}
             onThemeToggle={toggleTheme}
+            onAnimationsToggle={() => setAnimationsEnabled((enabled) => !enabled)}
             onGuideOpen={() => setIsGuideOpen(true)}
           />
           <TerminalConsole
