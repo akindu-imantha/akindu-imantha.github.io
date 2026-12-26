@@ -3018,6 +3018,7 @@ button.portfolio-image-tile {
 .mobile-tab-progress,
 .swipe-edge-feedback,
 .mobile-scroll-to-top,
+.project-gallery-arrow,
 .project-gallery-pagination,
 .project-expand-toggle {
   display: none;
@@ -6828,7 +6829,15 @@ select {
     color: var(--heading-color);
   }
 
+  .project-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
   .featured-project-grid {
+    grid-area: 1 / 1;
+    position: relative;
     display: flex;
     gap: 0.85rem;
     overflow-x: auto;
@@ -6844,14 +6853,52 @@ select {
   }
 
   .featured-project-grid > .project-card {
-    width: min(86vw, 420px);
-    min-width: min(86vw, 420px);
+    /* Leave space along the card edges for the gallery arrow. */
+    flex: 0 0 min(86vw, 420px, calc(100% - 48px));
+    min-width: 0;
     min-height: 0;
     scroll-snap-align: center;
   }
 
   .featured-project-grid > :first-child {
     grid-column: auto;
+  }
+
+  .project-gallery-arrow {
+    grid-area: 1 / 1;
+    place-self: start end;
+    position: sticky;
+    top: min(25vh, 9rem);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-block: clamp(3rem, 16vw, 5.5rem) 0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: white;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .project-gallery-arrow svg {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 50%;
+    background: #6d28d9;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 28%);
+  }
+
+  .project-gallery-arrow.is-back {
+    justify-self: start;
+  }
+
+  [data-theme='light'] .project-gallery-arrow svg {
+    background: var(--accent);
   }
 
   .project-gallery-pagination {

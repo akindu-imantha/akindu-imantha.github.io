@@ -736,6 +736,8 @@ const englishContent = {
     languageToggleLabel: 'Switch to Sinhala',
     themeToggleLabel: 'Toggle light and dark mode',
     caseStudyLabel: 'View case study',
+    nextProject: 'Next project',
+    previousProject: 'Previous project',
     caseStudyClose: 'Close case study',
     keyFeatures: 'Key features',
     technologies: 'Technologies',
@@ -867,6 +869,8 @@ const sinhalaContent = {
   },
   ui: {
     ...englishContent.ui,
+    nextProject: 'ඊළඟ ව්‍යාපෘතිය',
+    previousProject: 'පෙර ව්‍යාපෘතිය',
     terminal: 'ටර්මිනලය', languageToggleLabel: 'ඉංග්‍රීසි වෙත මාරු වන්න', searchPlaceholder: "grep -i 'සොයන්න...'", searchLabel: 'කළඹ අන්තර්ගතය සොයන්න', nowViewing: 'දැනට බලමින්', search: 'සොයන්න', searchResults: 'සෙවුම් ප්‍රතිඵල', noResults: 'ප්‍රතිඵල හමු නොවීය', noResultsText: 'මෙයට ගැළපෙන අන්තර්ගතයක් හමු නොවීය', resultsFor: 'සඳහා ප්‍රතිඵල', resultsText: 'ඔබගේ සෙවුමට ගැළපෙන සියල්ල මෙහි දැක්වේ.', matchingSkills: 'ගැළපෙන කුසලතා සහ මෙවලම්', matchingProjects: 'ගැළපෙන ව්‍යාපෘති', matchingExperience: 'ගැළපෙන අත්දැකීම්', matchingLinks: 'ගැළපෙන සබැඳි', more: 'තවත්', scrollHint: 'තවත් පහළින්', coursesTitle: 'පාඨමාලා සහ සහතික', gradesButton: 'විෂයයන් සහ ප්‍රතිඵල බලන්න', gradesBack: 'කළඹ වෙත ආපසු', gradesTitle: 'විෂයයන් සහ ප්‍රතිඵල', gradesText: 'ප්‍රධාන අධ්‍යාපන අංශය පිරී නොයන ලෙස විෂයයන් සහ ප්‍රතිඵල සඳහා වෙනම දසුනක්.', programmingTitle: 'ක්‍රමලේඛනය සහ වෙබ්', toolsTitle: 'මෙවලම් සහ නිර්මාණාත්මක මෘදුකාංග', creativeProfile: 'නිර්මාණාත්මක පැතිකඩ', githubProfileLink: 'GitHub බලන්න', githubLoading: 'නවතම GitHub ක්‍රියාකාරකම් පූරණය වෙමින්...', additionalWork: 'අමතර වැඩ', supportingBuilds: 'සහායක සහ පෞද්ගලික ව්‍යාපෘති', supportingBuildsText: 'කුඩා හෝ ප්‍රසිද්ධ නොවන ව්‍යාපෘති වෙනම කාණ්ඩගත කර ඇත.',
   },
 };
