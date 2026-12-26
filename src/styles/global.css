@@ -2685,43 +2685,93 @@ button.portfolio-image-tile {
 
 .contact-link-row {
   display: flex;
-  align-items: stretch;
-  gap: 0.55rem;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 .contact-link-row .contact-link-item {
   flex: 1;
+  justify-content: center;
+  gap: 0.42rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.contact-link-row .contact-link-item:not(:only-child) {
+  border-radius: 12px 0 0 12px;
+}
+
+.contact-link-row .contact-link-item:hover {
+  border-color: var(--accent);
+  transform: none;
+}
+
+.contact-link-row svg {
+  flex: none;
+}
+
+.contact-label-short {
+  display: none;
 }
 
 .contact-copy-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 3rem;
+  flex: 0 0 44px;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-muted);
   cursor: pointer;
-  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: color 180ms ease, border-color 180ms ease;
 }
 
 .contact-copy-button:hover {
   color: var(--accent-soft);
   border-color: var(--accent);
-  transform: translateY(-2px);
 }
 
 .contact-layout {
   display: grid;
   gap: 1rem;
+  container-type: inline-size;
 }
 
 .contact-layout .contact-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  padding: 2rem;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  min-width: 0;
+}
+
+@container (max-width: 72rem) {
+  .contact-link-item:only-child .contact-label-full { display: none; }
+  .contact-link-item:only-child .contact-label-short { display: inline; }
+}
+
+@container (max-width: 47rem) {
+  .contact-label-full { display: none; }
+  .contact-label-short { display: inline; }
+}
+
+@container (max-width: 36rem) {
+  .contact-layout .contact-links {
+    gap: 0.3rem;
+    padding: 0.5rem;
+  }
+
+  .contact-link-row .contact-link-item {
+    padding-inline: 0;
+  }
+
+  .contact-link-row .contact-link-item .contact-label-short { display: none; }
 }
 
 .contact-form {
@@ -5253,8 +5303,7 @@ button.portfolio-image-tile {
     grid-template-columns: 1fr;
   }
 
-  .contact-form,
-  .contact-links.console-card {
+  .contact-form {
     padding: 1.1rem;
   }
 

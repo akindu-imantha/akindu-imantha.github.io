@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
 import { Check, Copy, Send } from 'lucide-react';
 import { useState } from 'react';
+import { siBehance, siWhatsapp } from 'simple-icons';
 import { contactLinks } from '../../../data/portfolioData';
 import { trackEvent } from '../../../utils/analytics';
 import SectionTitle from '../SectionTitle';
 import { fadeInUp, staggerContainer } from '../motionVariants';
+
+const brandIcons = { Behance: siBehance, WhatsApp: siWhatsapp };
 
 const initialForm = {
   name: '',
@@ -133,6 +136,7 @@ export default function ContactTab({ data = {} }) {
         <div className="contact-links console-card">
           {links.map((item) => {
             const Icon = item.icon;
+            const brand = brandIcons[item.shortLabel];
             const isEmail = item.href.startsWith('mailto:');
 
             return (
@@ -142,9 +146,17 @@ export default function ContactTab({ data = {} }) {
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noreferrer' : undefined}
                   className="contact-link-item"
+                  title={item.label}
+                  aria-label={item.shortLabel ? `${item.shortLabel} — ${item.label}` : item.label}
                   onClick={() => trackEvent('contact_link_click', { label: item.href })}
                 >
-                  <Icon size={20} /> {item.label}
+                  {brand ? (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d={brand.path} />
+                    </svg>
+                  ) : <Icon size={18} aria-hidden="true" />}
+                  <span className="contact-label-full">{item.label}</span>
+                  <span className="contact-label-short">{item.shortLabel ?? item.label}</span>
                 </a>
                 {isEmail ? (
                   <button
