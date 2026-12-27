@@ -1,25 +1,44 @@
 const VISITOR_ID_KEY = 'portfolio-visitor-id';
 const VISITOR_SEEN_KEY = 'portfolio-visitor-seen';
+const TOKEN_KEY = 'portfolio-analytics-token';
 const DEFAULT_ENDPOINT = 'https://akindu-portfolio-api.vercel.app/api/analytics';
 
 function getAnalyticsEndpoint() {
   return import.meta.env.VITE_ANALYTICS_API_URL || DEFAULT_ENDPOINT;
 }
 
-function getVisitorId() {
-  const existingId = localStorage.getItem(VISITOR_ID_KEY);
+function getVisitor(markSeen = false) {
+  try {
+    let visitorId = localStorage.getItem(VISITOR_ID_KEY);
+    if (!visitorId) {
+      visitorId = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      localStorage.setItem(VISITOR_ID_KEY, visitorId);
+    }
 
-  if (existingId) return existingId;
-
-  const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-  localStorage.setItem(VISITOR_ID_KEY, id);
-  return id;
+    const isReturning = localStorage.getItem(VISITOR_SEEN_KEY) === 'true';
+    if (markSeen) localStorage.setItem(VISITOR_SEEN_KEY, 'true');
+    return { visitorId, isReturning };
+  } catch {
+    // Skip tracking if the browser denies storage access.
+    return null;
+  }
 }
 
-function isReturningVisitor() {
-  const hasSeenBefore = localStorage.getItem(VISITOR_SEEN_KEY) === 'true';
-  localStorage.setItem(VISITOR_SEEN_KEY, 'true');
-  return hasSeenBefore;
+export function readAnalyticsToken() {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export function saveAnalyticsToken(token) {
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    else sessionStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // The editor can still use its in-memory token until the page is closed.
+  }
 }
 
 function getDeviceType() {
@@ -55,9 +74,11 @@ export function trackPageView(path = window.location.pathname + window.location.
     return;
   }
 
+  const visitor = getVisitor(true);
+  if (!visitor) return;
+
   const payload = {
-    visitorId: getVisitorId(),
-    isReturning: isReturningVisitor(),
+    ...visitor,
     path,
     referrer: document.referrer,
     language: navigator.language,
@@ -75,10 +96,12 @@ export function trackEvent(eventName, details = {}) {
     return;
   }
 
+  const visitor = getVisitor();
+  if (!visitor) return;
+
   sendAnalyticsPayload({
     type: 'event',
-    visitorId: getVisitorId(),
-    isReturning: localStorage.getItem(VISITOR_SEEN_KEY) === 'true',
+    ...visitor,
     eventName,
     path: window.location.pathname + window.location.hash,
     label: details.label,

@@ -33,8 +33,7 @@ function isAtPageBottom() {
   return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
 }
 
-export default function TerminalConsole({ content = portfolioContent.en, activeTab = 'about', onTabChange }) {
-  const [searchQuery, setSearchQuery] = useState('');
+export default function TerminalConsole({ content = portfolioContent.en, activeTab = 'about', onTabChange, searchQuery = '', onSearchChange }) {
   const [showSwipeHint, setShowSwipeHint] = useState(true);
   const [edgeFeedback, setEdgeFeedback] = useState('');
   const [showScrollToTop, setShowScrollToTop] = useState(false);
@@ -118,7 +117,6 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
 
   const selectTab = (tabId) => {
     onTabChange?.(tabId);
-    setSearchQuery('');
     requestAnimationFrame(scrollCurrentTabToTop);
   };
 
@@ -214,7 +212,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
   };
 
   return (
-    <main id="console" ref={consoleRef} className="console-wrapper">
+    <main id="console" ref={consoleRef} className="console-wrapper" tabIndex={-1}>
       <motion.div
         className="interactive-console" data-tour="terminal"
         variants={terminalScale}
@@ -238,7 +236,7 @@ export default function TerminalConsole({ content = portfolioContent.en, activeT
           <ConsoleSidebar
             activeTab={activeTab}
             onTabChange={selectTab}
-            onSearchChange={setSearchQuery}
+            onSearchChange={onSearchChange}
             searchQuery={searchQuery}
             tabs={data.tabs}
             ui={data.ui}

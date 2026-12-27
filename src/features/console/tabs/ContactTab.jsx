@@ -65,7 +65,7 @@ export default function ContactTab({ data = {} }) {
 
     setIsSubmitting(true);
     setStatus({ type: 'idle', message: '' });
-    trackEvent('contact_form_submit', { label: form.subject || 'No subject' });
+    trackEvent('contact_form_submit');
 
     try {
       const response = await fetch(contactApiUrl, {
@@ -99,9 +99,9 @@ export default function ContactTab({ data = {} }) {
 
       setForm(initialForm);
       setStatus({ type: 'success', message: 'Message sent successfully.' });
-      trackEvent('contact_form_success', { label: form.subject || 'No subject' });
+      trackEvent('contact_form_success');
     } catch (error) {
-      trackEvent('contact_form_error', { label: form.subject || 'No subject' });
+      trackEvent('contact_form_error');
       setStatus({
         type: 'error',
         message:

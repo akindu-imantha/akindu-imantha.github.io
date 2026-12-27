@@ -65,12 +65,23 @@ export default function Hero({
   onLanguageToggle,
   onThemeToggle,
   onGuideOpen,
+  onRepeatSectionLink,
+  children,
 }) {
   const [isProfileImageLoaded, setIsProfileImageLoaded] = useState(false);
   const hero = content.heroData ?? heroData;
   const areas = content.focusAreas ?? focusAreas;
   const ui = content.ui ?? {};
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
+
+  const handleSectionClick = (event, eventName, label) => {
+    trackEvent(eventName, { label });
+    // A second click on the same fragment won't fire hashchange.
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.currentTarget.hash && event.currentTarget.hash === window.location.hash) {
+      onRepeatSectionLink?.();
+    }
+  };
 
   return (
     <header className="hero">
@@ -85,7 +96,7 @@ export default function Hero({
           <a
             href="#console"
             className="nav-terminal-link"
-            onClick={() => trackEvent('nav_click', { label: 'Terminal' })}
+            onClick={(event) => handleSectionClick(event, 'nav_click', 'Terminal')}
           >
             <Terminal size={14} aria-hidden="true" />
             {ui.terminal ?? 'Terminal'}
@@ -185,12 +196,13 @@ export default function Hero({
             <a
               href={hero.primaryAction.href}
               className="primary-button"
-              onClick={() => trackEvent('hero_action_click', { label: hero.primaryAction.label })}
+              onClick={(event) => handleSectionClick(event, 'hero_action_click', hero.primaryAction.label)}
             >
               {hero.primaryAction.label}
             </a>
             <a
               href={hero.secondaryAction.href}
+              download
               className="secondary-button"
               onClick={() => trackEvent('cv_download', { label: hero.secondaryAction.href })}
             >
@@ -202,7 +214,7 @@ export default function Hero({
                 className="secondary-button icon-button-link"
                 target={hero.tertiaryAction.external ? '_blank' : undefined}
                 rel={hero.tertiaryAction.external ? 'noreferrer' : undefined}
-                onClick={() => trackEvent('hero_action_click', { label: hero.tertiaryAction.label })}
+                onClick={(event) => handleSectionClick(event, 'hero_action_click', hero.tertiaryAction.label)}
               >
                 <Mail size={18} />
                 <span>{hero.tertiaryAction.label}</span>
@@ -210,6 +222,7 @@ export default function Hero({
             ) : null}
           </motion.div>
 
+          {children}
           <motion.div variants={fadeInUp} className="hero-github-panel">
             <GitHubContributions
               data={content.githubActivity}

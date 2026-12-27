@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Github } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DEFAULT_API_URL = 'https://akindu-portfolio-api.vercel.app/api/github/contributions';
@@ -99,20 +99,7 @@ async function fetchCalendar(url, controller) {
   return payload;
 }
 
-function GitHubCalendarSkeleton() {
-  return (
-    <div className="github-skeleton" aria-hidden="true">
-      <span className="github-skeleton-line" />
-      <div className="github-skeleton-grid">
-        {Array.from({ length: 78 }, (_, index) => (
-          <span key={index} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export default function GitHubContributions({ data = {}, ui = {}, className = '', language = 'en' }) {
+function GitHubContributions({ data = {}, ui = {}, className = '', language = 'en' }) {
   const currentYear = new Date().getFullYear();
   const username = data.username ?? 'akindu-imantha';
   const apiUrl = getApiUrl(data.apiUrl);
@@ -185,6 +172,9 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
   }, [apiUrl, currentYear, hasInitialCalendar, username]);
 
   const monthMarkers = useMemo(() => getMonthMarkers(calendar?.weeks), [calendar]);
+  // Reserve all seven rows while loading so section links keep their scroll position.
+  const weekCount = calendar?.weeks.length ?? 53;
+  const gridStyle = { gridTemplateColumns: `repeat(${weekCount}, 12px)` };
   const scrollHint = ui.githubCalendarScrollHint ?? (
     language === 'si' ? 'සම්පූර්ණ වසර බැලීමට දෙපසට අනුචලනය කරන්න' : 'Scroll sideways to see the full year'
   );
@@ -196,7 +186,7 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
   );
 
   return (
-    <article className={['github-card', 'console-card', className].filter(Boolean).join(' ')}>
+    <article className={['github-card', 'console-card', className].filter(Boolean).join(' ')} aria-busy={status === 'loading'}>
       <div className="github-card-header">
         <div className="github-card-title">
           <Github size={22} />
@@ -210,13 +200,15 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
         </a>
       </div>
 
-      {status === 'loading' && !calendar ? (
-        <GitHubCalendarSkeleton />
-      ) : calendar ? (
+      {calendar || status === 'loading' ? (
         <>
-          <p className="github-total">
-            {calendar.totalContributions} contributions in {calendar.year}
-          </p>
+          {calendar ? (
+            <p className="github-total">
+              {calendar.totalContributions} contributions in {calendar.year}
+            </p>
+          ) : (
+            <span className="github-total github-skeleton-line" role="status" aria-label={ui.githubLoading ?? 'Loading latest GitHub activity...'} />
+          )}
           {status === 'stale' ? (
             <p className="github-state">
               {ui.githubCached ?? 'Showing your most recently saved activity while the live update is unavailable.'}
@@ -227,27 +219,33 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
             ref={calendarShellRef}
             className="github-calendar-shell"
             role="region"
-            tabIndex={0}
-            aria-label={`${calendar.totalContributions} GitHub contributions in ${calendar.year}`}
+            tabIndex={calendar ? 0 : undefined}
+            aria-hidden={!calendar}
+            aria-label={calendar ? `${calendar.totalContributions} GitHub contributions in ${calendar.year}` : undefined}
           >
-            <div className="github-months" style={{ gridTemplateColumns: `repeat(${calendar.weeks.length}, 12px)` }}>
+            <div className="github-months" style={gridStyle}>
               {monthMarkers.map((marker) => (
                 <span key={`${marker.label}-${marker.column}`} style={{ gridColumn: marker.column }}>
                   {marker.label}
                 </span>
               ))}
             </div>
-            <div className="github-calendar" style={{ gridTemplateColumns: `repeat(${calendar.weeks.length}, 12px)` }}>
-              {calendar.weeks.flatMap((week) =>
+            <div className="github-calendar" style={gridStyle}>
+              {calendar?.weeks.flatMap((week, weekIndex) =>
                 week.contributionDays.map((day) => (
                   <span
                     key={day.date}
                     className={`github-day github-day--${getLevel(day.contributionCount)}`}
+                    style={{
+                      gridColumn: weekIndex + 1,
+                      gridRow: (day.weekday ?? new Date(day.date).getUTCDay()) + 1,
+                    }}
+                    role="img"
                     title={`${day.contributionCount} contributions on ${day.date}`}
                     aria-label={`${day.contributionCount} contributions on ${day.date}`}
                   />
                 )),
-              )}
+              ) ?? Array.from({ length: weekCount * 7 }, (_, index) => <span key={index} className="github-skeleton-day" />)}
             </div>
           </div>
           <div className="github-calendar-controls">
@@ -278,11 +276,11 @@ export default function GitHubContributions({ data = {}, ui = {}, className = ''
         </>
       ) : (
         <p className="github-state">
-          {status === 'loading'
-            ? ui.githubLoading ?? 'Loading latest GitHub activity...'
-            : ui.githubUnavailable ?? 'Live GitHub contributions need the backend GitHub API settings to be configured.'}
+          {ui.githubUnavailable ?? 'Live GitHub contributions need the backend GitHub API settings to be configured.'}
         </p>
       )}
     </article>
   );
 }
+
+export default memo(GitHubContributions);

@@ -1,10 +1,8 @@
 import { BarChart3, Bot, Clock3, GraduationCap, Lock, MousePointerClick, MonitorSmartphone, RefreshCw, Repeat2, Save, ShieldAlert, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { clearAnalyticsSummary, fetchAnalyticsSummary } from '../../utils/analytics';
+import { clearAnalyticsSummary, fetchAnalyticsSummary, readAnalyticsToken, saveAnalyticsToken } from '../../utils/analytics';
 import { imageBar as defaultImageBar } from '../../data/portfolioData';
 import { fetchStoredMoments, saveStoredMoments } from '../../utils/moments';
-
-const TOKEN_KEY = 'portfolio-analytics-token';
 
 function MetricCard({ icon: Icon, label, value }) {
   return (
@@ -218,7 +216,7 @@ async function imageToDataUrl(file) {
 }
 
 export default function AnalyticsPage() {
-  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY) ?? '');
+  const [token, setToken] = useState(readAnalyticsToken);
   const [tokenInput, setTokenInput] = useState(token);
   const [summary, setSummary] = useState(null);
   const [status, setStatus] = useState(token ? 'loading' : 'locked');
@@ -250,7 +248,7 @@ export default function AnalyticsPage() {
         setMoments(clone(defaultImageBar));
       }
       setStatus('ready');
-      sessionStorage.setItem(TOKEN_KEY, activeToken);
+      saveAnalyticsToken(activeToken);
     } catch (loadError) {
       setError(loadError.message);
       setStatus('error');

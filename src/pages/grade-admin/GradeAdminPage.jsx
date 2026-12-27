@@ -1,11 +1,10 @@
 import { ArrowLeft, FileText, GraduationCap, Image as ImageIcon, Lock, Plus, RefreshCw, Save, Trash2, Upload } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { academicGrades, certifications } from '../../data/portfolioData';
-import { fetchAnalyticsSummary } from '../../utils/analytics';
+import { fetchAnalyticsSummary, readAnalyticsToken, saveAnalyticsToken } from '../../utils/analytics';
 import { fetchStoredAcademicGrades, saveStoredAcademicGrades } from '../../utils/grades';
 import { deleteStoredCertificate, fetchStoredCertificates, uploadStoredCertificate } from '../../utils/certificates';
 
-const TOKEN_KEY = 'portfolio-analytics-token';
 const gradeOptions = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'E', 'F', 'Pending'];
 
 function cloneGrades(grades) {
@@ -46,7 +45,7 @@ function getSubjects(group, semesterTitle) {
 }
 
 export default function GradeAdminPage() {
-  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY) ?? '');
+  const [token, setToken] = useState(readAnalyticsToken);
   const [tokenInput, setTokenInput] = useState(token);
   const [grades, setGrades] = useState(() => cloneGrades(academicGrades));
   const [selectedGroupId, setSelectedGroupId] = useState(academicGrades[0]?.id ?? '');
@@ -111,12 +110,12 @@ export default function GradeAdminPage() {
       await fetchAnalyticsSummary(nextToken);
       setToken(nextToken);
       setIsUnlocked(true);
-      sessionStorage.setItem(TOKEN_KEY, nextToken);
+      saveAnalyticsToken(nextToken);
       await loadGrades();
       await loadCertificates();
     } catch (error) {
       setIsUnlocked(false);
-      sessionStorage.removeItem(TOKEN_KEY);
+      saveAnalyticsToken('');
       setToken('');
       setStatus('error');
       setMessage(error.message || 'Invalid admin token.');

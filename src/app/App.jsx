@@ -4,7 +4,7 @@ import Hero from '../features/hero/Hero';
 import PortfolioGuide from '../features/guide/PortfolioGuide';
 import ScrollHint from '../features/scroll/ScrollHint';
 import TerminalConsole from '../features/console/TerminalConsole';
-import { portfolioContent } from '../data/portfolioData';
+import { portfolioContent, tabs } from '../data/portfolioData';
 import { startTimeOnPageTracking, trackPageView } from '../utils/analytics';
 import { shouldUseLitePerformanceMode } from '../utils/performance';
 import { fetchStoredMoments } from '../utils/moments';
@@ -15,6 +15,7 @@ const AnalyticsPage = lazy(() => import('../pages/analytics/AnalyticsPage'));
 const GradeAdminPage = lazy(() => import('../pages/grade-admin/GradeAdminPage'));
 const GradesPage = lazy(() => import('../pages/grades/GradesPage'));
 const INTRO_SESSION_KEY = 'portfolio-intro-played';
+const tabIds = new Set(tabs.map((tab) => tab.id));
 
 function shouldShowIntro() {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
@@ -100,19 +101,13 @@ function App() {
   });
   const [showIntro, setShowIntro] = useState(shouldShowIntro);
   const [currentHash, setCurrentHash] = useState(() => window.location.hash);
+  const [searchQuery, setSearchQuery] = useState('');
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [showGuidePrompt, setShowGuidePrompt] = useState(
     () => readLocalStorage('portfolio-guide-seen') !== 'true',
   );
-  const getTabFromHash = (hash = window.location.hash) => {
-    const tabId = hash.replace(/^#/, '');
-    return ['about', 'education', 'skills', 'projects', 'experience', 'contact'].includes(tabId)
-      ? tabId
-      : hash.startsWith('#grades')
-        ? 'education'
-        : 'about';
-  };
-  const [activeTab, setActiveTab] = useState(() => getTabFromHash());
+  const tabId = currentHash.slice(1);
+  const activeTab = tabIds.has(tabId) ? tabId : 'about';
   const [storedImageBar, setStoredImageBar] = useState(null);
 
   const content = useMemo(() => {
@@ -185,16 +180,25 @@ function App() {
       : 'Akindu Imantha | Software Engineer & Web Developer';
   }, [language]);
 
-  useEffect(() => {
-    const syncHash = () => {
-      const hash = window.location.hash;
-      setActiveTab(getTabFromHash(hash));
-      setCurrentHash(hash);
-    };
+  const syncHash = useCallback(() => {
+    const hash = window.location.hash;
+    setCurrentHash(hash);
+    setSearchQuery('');
+    if (hash === '#console' || tabIds.has(hash.slice(1))) {
+      requestAnimationFrame(() => {
+        if (window.location.hash !== hash) return;
+        const target = document.getElementById('console');
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: 'start' });
+      });
+    }
+  }, []);
 
+  useEffect(() => {
+    syncHash();
     window.addEventListener('hashchange', syncHash);
     return () => window.removeEventListener('hashchange', syncHash);
-  }, []);
+  }, [syncHash]);
 
   useEffect(() => {
     trackPageView(window.location.pathname + currentHash);
@@ -207,19 +211,6 @@ function App() {
   }, []);
 
   useEffect(() => startTimeOnPageTracking(), []);
-
-  useEffect(() => {
-    if (currentHash === '#console') {
-      requestAnimationFrame(() => {
-        const consoleElement = document.getElementById('console');
-        if (consoleElement) {
-          consoleElement.scrollIntoView({ behavior: 'auto', block: 'start' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        }
-      });
-    }
-  }, [currentHash]);
 
   const toggleLanguage = (nextLanguage) => {
     if (nextLanguage === 'en' || nextLanguage === 'si') {
@@ -250,15 +241,15 @@ function App() {
     setShowGuidePrompt(false);
   };
 
-  const handleTabChange = (tabId) => {
-    if (!['about', 'education', 'skills', 'projects', 'experience', 'contact'].includes(tabId)) return;
+  const handleTabChange = useCallback((tabId) => {
+    if (!tabIds.has(tabId)) return;
 
-    setActiveTab(tabId);
+    setSearchQuery('');
     if (window.location.hash !== `#${tabId}`) {
       window.history.replaceState(null, '', `#${tabId}`);
       setCurrentHash(`#${tabId}`);
     }
-  };
+  }, []);
 
   const guidePrompt = activeGuidePromptCopy[language] ?? activeGuidePromptCopy.en;
   const pageShellClass = `page-shell${language === 'si' ? ' page-shell--sinhala' : ''}`;
@@ -296,39 +287,43 @@ function App() {
             onLanguageToggle={toggleLanguage}
             onThemeToggle={toggleTheme}
             onGuideOpen={() => setIsGuideOpen(true)}
-          />
+            onRepeatSectionLink={syncHash}
+          >
+            <AnimatePresence>
+              {showGuidePrompt && !isGuideOpen ? (
+                <motion.aside
+                  className="guide-prompt"
+                  aria-labelledby="guide-prompt-title"
+                  initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10, scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                >
+                  <div>
+                    <h2 id="guide-prompt-title">{guidePrompt.title}</h2>
+                    <p>{guidePrompt.text}</p>
+                  </div>
+                  <div className="guide-prompt-actions">
+                    <button type="button" className="secondary-button guide-prompt-action" onClick={dismissGuidePrompt}>
+                      {guidePrompt.dismiss}
+                    </button>
+                    <button type="button" className="primary-button guide-prompt-action" onClick={startGuide}>
+                      {guidePrompt.start}
+                    </button>
+                  </div>
+                </motion.aside>
+              ) : null}
+            </AnimatePresence>
+          </Hero>
           <TerminalConsole
             content={content}
             activeTab={activeTab}
             onTabChange={handleTabChange}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
           />
           <SiteFooter language={language} />
           <ScrollHint label={content.ui.scrollHint} />
-          <AnimatePresence>
-            {showGuidePrompt && !isGuideOpen ? (
-              <motion.aside
-                className="guide-prompt"
-                aria-labelledby="guide-prompt-title"
-                initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.98 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-              >
-                <div>
-                  <h2 id="guide-prompt-title">{guidePrompt.title}</h2>
-                  <p>{guidePrompt.text}</p>
-                </div>
-                <div className="guide-prompt-actions">
-                  <button type="button" className="secondary-button guide-prompt-action" onClick={dismissGuidePrompt}>
-                    {guidePrompt.dismiss}
-                  </button>
-                  <button type="button" className="primary-button guide-prompt-action" onClick={startGuide}>
-                    {guidePrompt.start}
-                  </button>
-                </div>
-              </motion.aside>
-            ) : null}
-          </AnimatePresence>
           <PortfolioGuide
             isOpen={isGuideOpen}
             language={language}

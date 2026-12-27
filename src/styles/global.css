@@ -531,6 +531,17 @@ a {
   color: var(--heading-color);
 }
 
+/* Keep the walkthrough in the flow below the actions on narrow or short screens. */
+@media (max-width: 900px), (max-height: 500px) {
+  .guide-prompt {
+    position: static;
+    z-index: auto;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
 [data-theme='light'] .guide-prompt {
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 20px 54px rgba(15, 23, 42, 0.14);
@@ -1574,38 +1585,19 @@ button.portfolio-image-tile {
   color: var(--text-muted);
 }
 
-.github-skeleton {
-  display: grid;
-  gap: 0.75rem;
+.github-card[aria-busy='true'] .github-calendar-controls {
+  visibility: hidden;
 }
 
 .github-skeleton-line {
   width: min(220px, 62%);
-  height: 18px;
+  height: 1lh;
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
 }
 
-.github-skeleton-grid {
-  display: grid;
-  grid-template-columns: repeat(26, 12px);
-  grid-auto-rows: 12px;
-  gap: 3px;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.github-skeleton-grid span {
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
 [data-theme='light'] .github-skeleton-line {
   background: linear-gradient(90deg, rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.06));
-}
-
-[data-theme='light'] .github-skeleton-grid span {
-  background: rgba(15, 23, 42, 0.08);
 }
 
 .github-calendar-shell {
@@ -1635,6 +1627,7 @@ button.portfolio-image-tile {
 }
 
 .github-months {
+  min-height: 1lh;
   margin-bottom: 0.35rem;
   color: var(--text-muted);
   font-size: 0.72rem;
@@ -1645,7 +1638,8 @@ button.portfolio-image-tile {
   grid-auto-flow: column;
 }
 
-.github-day {
+.github-day,
+.github-skeleton-day {
   width: 12px;
   height: 12px;
   border-radius: 3px;
@@ -1669,7 +1663,8 @@ button.portfolio-image-tile {
   background: #39d353;
 }
 
-[data-theme='light'] .github-day {
+[data-theme='light'] .github-day,
+[data-theme='light'] .github-skeleton-day {
   background: #ebedf0;
   border-color: rgba(15, 23, 42, 0.04);
 }
@@ -4399,10 +4394,6 @@ button.portfolio-image-tile {
   }
 
   .guide-prompt {
-    left: 0.65rem;
-    right: 0.65rem;
-    bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
-    width: auto;
     gap: 0.75rem;
     padding: 0.85rem;
     border-radius: 16px;
